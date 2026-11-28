@@ -8,6 +8,7 @@ const araEl = document.getElementById('ara');
 
 let menu = null;          // { id, baslik, anaMenu, secenekler, secili }
 let degerler = {};        // seçenek sırası -> seçili değer (1'den başlar)
+let sonFare = { x: -1, y: -1 };
 
 function post(ad, veri) {
     if (typeof GetParentResourceName !== 'function') { console.log('[post]', ad, veri); return; }
@@ -34,6 +35,7 @@ function ciz() {
         if (aranan && !`${s.ad || ''} ${s.aciklama || ''}`.toLocaleLowerCase('tr').includes(aranan)) return;
         sayi++;
         const kart = document.createElement('div');
+        kart.dataset.i = i;
         kart.className = 'kart' + (s.kapali ? ' kapali' : '') + (i === menu.secili ? ' secili' : '');
         kart.innerHTML = `<span class="ikon"><i class="${ikonSinif(s.ikon)}"></i></span>
             <div class="metin"><div class="ad"></div>${s.aciklama ? '<div class="aciklama"></div>' : ''}</div>`;
@@ -53,12 +55,15 @@ function ciz() {
             secici.querySelectorAll('button').forEach((b) => {
                 b.onclick = (olay) => {
                     olay.stopPropagation();
-                    const n = s.degerler.length;
-                    degerler[i] = ((degerler[i] - 1 + Number(b.dataset.y) + n) % n) + 1;
-                    yaz();
-                    post('deger', { id: menu.id, i, deger: degerler[i] });
+                    kart._degistir(Number(b.dataset.y));
                 };
             });
+            kart._degistir = (y) => {   // ok düğmeleri ve klavye ◀ ▶
+                const n = s.degerler.length;
+                degerler[i] = ((degerler[i] - 1 + y + n) % n) + 1;
+                yaz();
+                post('deger', { id: menu.id, i, deger: degerler[i] });
+            };
             secici.querySelector('.deger').onclick = (olay) => olay.stopPropagation();
             yaz();
             kart.querySelector('.metin').appendChild(secici);
@@ -70,7 +75,11 @@ function ciz() {
             kart.insertAdjacentHTML('beforeend', '<i class="ok fa-solid fa-chevron-right"></i>');
         }
 
-        kart.onmouseenter = () => { menu.secili = i; };
+        kart.onmousemove = (olay) => {   // sadece fare gerçekten oynayınca seç (liste kayınca değil)
+            if (olay.clientX === sonFare.x && olay.clientY === sonFare.y) return;
+            sonFare = { x: olay.clientX, y: olay.clientY };
+            if (menu.secili !== i) secimYap(i, false);
+        };
         kart.onclick = () => post('sec', { id: menu.id, i, deger: degerler[i] || 1 });
         parca.appendChild(kart);
     });
@@ -86,10 +95,51 @@ geriEl.onclick = geri;
 document.getElementById('kapat').onclick = kapat;
 araEl.addEventListener('input', ciz);
 
+// Seçili kartı işaretle (klavyeyle gelince görünür alana kaydır)
+const kartlar = () => [...izgara.querySelectorAll('.kart:not(.kapali)')];
+function secimYap(i, kaydir) {
+    if (!menu) return;
+    menu.secili = i;
+    let secili = null;
+    izgara.querySelectorAll('.kart').forEach((k) => {
+        const bu = Number(k.dataset.i) === i;
+        k.classList.toggle('secili', bu);
+        if (bu) secili = k;
+    });
+    if (kaydir && secili) secili.scrollIntoView({ block: 'nearest' });
+}
+
 window.addEventListener('keydown', (olay) => {
     if (panel.classList.contains('gizli')) return;
-    if (olay.key === 'Escape') kapat();
-    else if (olay.key === 'Backspace' && document.activeElement !== araEl) geri();
+    const yaziyor = document.activeElement === araEl;
+    const liste = kartlar();
+    const sira = liste.findIndex((k) => Number(k.dataset.i) === menu?.secili);
+    const secili = liste[sira];
+    const git = (adim) => {
+        if (!liste.length) return;
+        const yeni = sira < 0 ? 0 : Math.max(0, Math.min(liste.length - 1, sira + adim));
+        secimYap(Number(liste[yeni].dataset.i), true);
+    };
+
+    switch (olay.key) {
+        case 'Escape': kapat(); break;
+        case 'Backspace': if (!yaziyor) geri(); break;
+        case 'ArrowDown': olay.preventDefault(); git(2); break;   // 2 sütun: bir satır aşağı
+        case 'ArrowUp': olay.preventDefault(); git(-2); break;
+        case 'ArrowRight':
+        case 'ArrowLeft': {
+            if (yaziyor) break;
+            olay.preventDefault();
+            const y = olay.key === 'ArrowRight' ? 1 : -1;
+            if (secili && secili._degistir) secili._degistir(y);   // seçenekli kartta değeri değiştir
+            else git(y);                                           // değilse yandaki karta geç
+            break;
+        }
+        case 'Enter':
+            olay.preventDefault();
+            if (secili) secili.click();
+            break;
+    }
 });
 
 window.addEventListener('message', (olay) => {
