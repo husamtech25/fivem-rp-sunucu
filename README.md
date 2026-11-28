@@ -42,6 +42,7 @@ NPC'ler `npcler.json` dosyasında saklanır; `/npcsil` en yakın NPC'yi siler.
 | `qbx_ambulancejob/server/main.lua` | Eczane/dolap kaydı 30 sn'ye kadar tekrar deneniyor | Açılışta `No such export RegisterShop in resource ox_inventory` hatası |
 | `qbx_vehiclekeys/client/main.lua` | Motor tuşu varsayılanı `J` | `config.keySearchBind` tanımlı değildi |
 | `qbx_vehiclekeys/server/keys.lua`, `client/functions.lua`, `client/main.lua` + `ox_inventory/data/items.lua` | Fiziksel araç anahtarı: `arac_anahtari` eşyası (metadata.plate). GiveKeys envantere anahtar da verir (zaten varsa vermez); HasKeys envanterde o plakanın anahtarı varsa erişim verir; anahtar elden çıkınca (yere, başkasına, depoya) erişim gider; anahtarı kullanmak yakındaki aracın kilidini açar / kapatır. Araç sahibi kendi aracını yine her zaman kullanır | Her araca ait, verilip alınabilen anahtar |
+| `qbx_mechanicjob/client/damage-effects.lua`, `server/main.lua` | Plakası henüz atanmamış araçta `setupVehicleStatus` gönderilmiyor; sunucu plakasız gelen isteği yok sayıyor | Sunucuda `main.lua:96: table index is nil` hatası |
 | `ox_lib/.../textui.lua` | `[E]` yazıları büyütüldü | Varsayılan yazı çok küçüktü |
 | `ox_doorlock/config.lua` | `DrawTextUI = true` | Kapıda "[E] Kilidi aç" yazısı çıksın |
 | `ox_inventory/data/shops.lua` | `Eczane` dükkanı eklendi; polis cephaneliğine `polis_tablet` | `eczane` NPC'si için, konumsuz; polis tableti |
@@ -56,7 +57,7 @@ NPC'ler `npcler.json` dosyasında saklanır; `/npcsil` en yakın NPC'yi siler.
 | `illenium-appearance/shared/config.lua` | `UseTarget = true`, `EnablePedsForShops = false` | Satıcıları `/npckoy` ile kasaya koyuyoruz |
 | `illenium-appearance/locales/tr.lua` + `fxmanifest.lua` | Türkçe çeviri | Kıyafet editörü Türkçe |
 | `scully_emotemenu/locales/tr.json`, `scully_emotemenu.cfg` | Türkçe çeviri, `pointKey ""` | Emote menüsü Türkçe; B tuşu emniyet kemerine kaldı |
-| `mm_radio/locales/tr.json`, `npwd_qbx_garages/locales/tr.json` | Türkçe çeviri | Telsiz ve telefon garajı Türkçe |
+| `mm_radio/locales/tr.json`, `npwd_qbx_garages/locales/tr.json`, `npwd_qbx_mail/locales/tr.json` | Türkçe çeviri | Telsiz, telefon garajı ve mail Türkçe |
 | `loadscreen/html/assets/logo.png` | Endcore RP logosu | Yükleme ekranı |
 | `cfg/ox.cfg`, `server.cfg` | `tr` dil ayarları, Endcore yükleme ekranı teması | Türkçe ve tema |
 
