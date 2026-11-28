@@ -6,6 +6,30 @@
 local menuler = {}
 local acikMenu = nil
 
+-- [Huso] Menü açıkken SAĞ TIK basılı tutulursa kamera döner (bırakınca fare yine menüde)
+-- Arayüz sağ tuşa basılınca 'kamera' {ac=true}, bırakınca {ac=false} gönderir.
+local kameraAcik = false
+local function kameraBirak()
+    if not kameraAcik then return end
+    kameraAcik = false
+    SetNuiFocusKeepInput(false)
+end
+RegisterNUICallback('kamera', function(d, cb)
+    cb(1)
+    if d.ac ~= true then return kameraBirak() end
+    if kameraAcik then return end
+    kameraAcik = true
+    SetNuiFocusKeepInput(true)   -- fare oyuna da gitsin; aşağıda sadece kamera açık kalır
+    CreateThread(function()
+        while kameraAcik do
+            DisableAllControlActions(0)
+            EnableControlAction(0, 1, true)   -- kamera sağ-sol
+            EnableControlAction(0, 2, true)   -- kamera yukarı-aşağı
+            Wait(0)
+        end
+    end)
+end)
+
 local function degerYazisi(v)
     if type(v) == 'table' then return tostring(v.label or v[1] or '') end
     return tostring(v)
@@ -43,6 +67,7 @@ local function menuyuGonder(id, baslangic)
 end
 
 local function gizle()
+    kameraBirak()
     acikMenu = nil
     SetNuiFocus(false, false)
     SendNUIMessage({ action = 'endAdmin', ac = false })

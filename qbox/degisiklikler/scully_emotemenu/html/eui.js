@@ -166,3 +166,9 @@ if (location.search.includes('deneme')) {
         { id: 'ifade', ad: 'Yüz ifadeleri', ikon: 'fa-solid fa-face-smile', liste: ornek('Angry', 15, false) },
     ] }, '*');
 }
+
+// [Huso] Sağ tık basılıyken kamera döner
+window.addEventListener('mousedown', (olay) => { if (olay.button === 2) post('kamera', { ac: true }); });
+window.addEventListener('mouseup', (olay) => { if (olay.button === 2) post('kamera', { ac: false }); });
+window.addEventListener('contextmenu', (olay) => olay.preventDefault());
+window.addEventListener('blur', () => post('kamera', { ac: false }));

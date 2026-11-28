@@ -11,6 +11,7 @@ Hazır Qbox scriptlerinin tamamı burada değil; onlar kendi GitHub depolarında
 | `qbox/huso/kisayollar` | Admin kısayolları: F6 admin görevi (`/optin`), F10 admin menüsü (`/admin`) |
 | `qbox/huso/endnpc` | NPC yönetim paneli (`/npcpanel`, F7): NPC'ler, gruplar, grup ilişkileri, otomatik NPC savaşı, hazır ekip şablonları, devriye rotası, araçlı NPC'ler ve korunan bölgeler. Ayrıntı: klasördeki README |
 | `qbox/huso/polistablet` | Polis tableti (envanterde `polis_tablet` eşyası, MRPD cephaneliğinde): ihbarlar (üstlen / kapat / GPS), görevdeki ekip, önemli konumlar |
+| `qbox/huso/aracetkilesim` | Araç etkileşim paneli: araç dışında Sol Alt → "Araç etkileşimi" (kapılar, kaput, bagaj, bagaj deposu; kilitliyse açılmaz), araç içinde O (camlar, kapılar, torpido). Sağ tık basılıyken kamera döner, araç dışında yürünebilir |
 | `qbox/degisiklikler` | Hazır Qbox scriptlerinde değiştirdiğimiz dosyalar (açıklamalar aşağıda) |
 | `qbox/cfg` | `ox.cfg`, `permissions.cfg` ve lisans anahtarı silinmiş `server.cfg.ornek` |
 | `qbox/sql/mrpd_kapilar.sql` | MRPD'nin 31 kapı kilidi (ox_doorlock tablosuna) |
@@ -71,7 +72,7 @@ Bu dosyaları kurmak için Qbox'taki aynı yoldaki dosyanın yerine kopyala. Qbo
 
 | Tuş | İş |
 |---|---|
-| Sol Alt | Etkileşim (NPC, kapı değil) |
+| Sol Alt | Etkileşim (NPC, kapı değil, araç etkileşimi) |
 | E | Kapı kilidi, garaj noktaları |
 | TAB / F1 | Envanter / hızlı slotlar |
 | Z | Radyal menü |
@@ -81,6 +82,9 @@ Bu dosyaları kurmak için Qbox'taki aynı yoldaki dosyanın yerine kopyala. Qbo
 | J | Motor |
 | L | Araç kilidi |
 | F6 / F10 | Admin görevi / admin menüsü |
+| O | Araç içi menü (cam, kapı, torpido) |
+| U | Yere yığılma (emote menüsü, aç / kapa) |
+| Sağ tık (basılı) | Emote / admin / araç menüsü açıkken kamera |
 
 ## İlk sunucu scriptleri (öğrenme)
 

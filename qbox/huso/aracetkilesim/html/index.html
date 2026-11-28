@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Endcore Araç</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="panel" class="gizli">
+        <header>
+            <span class="logo"><i class="fa-solid fa-car-side"></i></span>
+            <div class="baslik">
+                <small id="mod">Araç etkileşimi</small>
+                <h1 id="ad">Araç</h1>
+            </div>
+            <span id="plaka" class="plaka"></span>
+            <button id="kapat" class="ikon-dugme" title="Kapat (ESC)"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+
+        <div id="kilit" class="kilit gizli"><i class="fa-solid fa-lock"></i> Araç kilitli — kapılar ve bagaj açılamaz</div>
+
+        <!-- Üstten araç: kapıya / kaputa / bagaja tıkla -->
+        <div class="sahne">
+            <svg class="govde" viewBox="0 0 160 300" aria-hidden="true">
+                <rect x="22" y="12" width="116" height="276" rx="46" class="kasa"/>
+                <path d="M40 92 Q80 70 120 92 L114 128 Q80 118 46 128 Z" class="cam-on"/>
+                <path d="M46 214 Q80 222 114 214 L120 238 Q80 254 40 238 Z" class="cam-arka"/>
+                <rect x="46" y="134" width="68" height="74" rx="10" class="tavan"/>
+            </svg>
+            <div id="noktalar"></div>
+        </div>
+
+        <div id="cam-bolum" class="bolum gizli">
+            <div class="bolum-baslik"><i class="fa-solid fa-wind"></i> Camlar <button id="tum-camlar" class="kucuk">Tümü</button></div>
+            <div id="camlar" class="izgara"></div>
+        </div>
+
+        <div id="eylemler" class="eylemler"></div>
+
+        <footer>
+            <span><kbd>ESC</kbd> kapat</span>
+            <span><kbd>Sağ tık</kbd> basılı: kamera</span>
+            <span id="ipucu">Kapıya, kaputa ya da bagaja tıkla</span>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

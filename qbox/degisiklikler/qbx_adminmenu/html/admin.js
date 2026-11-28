@@ -187,3 +187,9 @@ if (location.search.includes('deneme')) {
     ] };
     window.postMessage(location.search.includes('alt') ? alt : ana, '*');
 }
+
+// [Huso] Sağ tık basılıyken kamera döner
+window.addEventListener('mousedown', (olay) => { if (olay.button === 2) post('kamera', { ac: true }); });
+window.addEventListener('mouseup', (olay) => { if (olay.button === 2) post('kamera', { ac: false }); });
+window.addEventListener('contextmenu', (olay) => olay.preventDefault());
+window.addEventListener('blur', () => post('kamera', { ac: false }));

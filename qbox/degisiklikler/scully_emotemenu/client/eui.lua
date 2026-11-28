@@ -5,6 +5,30 @@
 local preview = require 'client.modules.preview'
 local acik = false
 
+-- [Huso] Menü açıkken SAĞ TIK basılı tutulursa kamera döner (bırakınca fare yine menüde)
+-- Arayüz sağ tuşa basılınca 'kamera' {ac=true}, bırakınca {ac=false} gönderir.
+local kameraAcik = false
+local function kameraBirak()
+    if not kameraAcik then return end
+    kameraAcik = false
+    SetNuiFocusKeepInput(false)
+end
+RegisterNUICallback('kamera', function(d, cb)
+    cb(1)
+    if d.ac ~= true then return kameraBirak() end
+    if kameraAcik then return end
+    kameraAcik = true
+    SetNuiFocusKeepInput(true)   -- fare oyuna da gitsin; aşağıda sadece kamera açık kalır
+    CreateThread(function()
+        while kameraAcik do
+            DisableAllControlActions(0)
+            EnableControlAction(0, 1, true)   -- kamera sağ-sol
+            EnableControlAction(0, 2, true)   -- kamera yukarı-aşağı
+            Wait(0)
+        end
+    end)
+end)
+
 local function onizlemeBitir()
     if preview.ped and DoesEntityExist(preview.ped) then
         preview.finish()
@@ -60,6 +84,7 @@ end
 
 local function kapat()
     if not acik then return end
+    kameraBirak()
     acik = false
     onizlemeBitir()
     SetNuiFocus(false, false)
