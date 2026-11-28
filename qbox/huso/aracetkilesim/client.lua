@@ -148,6 +148,9 @@ local function ac(veh)
 end
 
 -- ================= Dışarıdan: Sol Alt =================
+-- Not: ox_target'ın kendi kapı / kaput / bagaj aç-kapat seçenekleri ox.cfg'de kapalı
+-- (setr ox_target:defaults 0). Başka script onları silemiyor (ox_target sadece ekleyenin silmesine izin verir).
+
 exports.ox_target:addGlobalVehicle({
     {
         name = 'aracetkilesim:panel',

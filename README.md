@@ -64,7 +64,7 @@ NPC'ler `npcler.json` dosyasında saklanır; `/npcsil` en yakın NPC'yi siler.
 | `scully_emotemenu/locales/tr.json`, `scully_emotemenu.cfg` | Türkçe çeviri, `pointKey ""` | Emote menüsü Türkçe; B tuşu emniyet kemerine kaldı |
 | `mm_radio/locales/tr.json`, `npwd_qbx_garages/locales/tr.json`, `npwd_qbx_mail/locales/tr.json` | Türkçe çeviri | Telsiz, telefon garajı ve mail Türkçe |
 | `loadscreen/html/assets/logo.png` | Endcore RP logosu | Yükleme ekranı |
-| `cfg/ox.cfg`, `server.cfg` | `tr` dil ayarları, Endcore yükleme ekranı teması | Türkçe ve tema |
+| `cfg/ox.cfg`, `server.cfg` | `tr` dil ayarları, Endcore yükleme ekranı teması; `ox_target:defaults 0` (ox_target'ın hazır araç kapı / kaput / bagaj seçenekleri kapalı) | Türkçe ve tema; araç etrafında sadece `aracetkilesim` paneli kalsın |
 
 Bu dosyaları kurmak için Qbox'taki aynı yoldaki dosyanın yerine kopyala. Qbox güncellenirse değişiklikleri yeniden uygulamak gerekir.
 
