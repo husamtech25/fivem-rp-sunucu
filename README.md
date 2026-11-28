@@ -59,7 +59,8 @@ NPC'ler `npcler.json` dosyasında saklanır; `/npcsil` en yakın NPC'yi siler.
 | `qbx_hud/html` (araç HUD'u) | Eski hız / yakıt / irtifa / kemer göstergeleri yerine: büyük dijital KM/H, devir yayı (kırmızı bölge), vites (P/R/N/D+vites), yakıt ve motor sağlığı halkaları, motor / far / kemer ışıkları; helikopter-uçakta irtifa. I menüsünde konum ve ölçek | Karakter HUD'uyla aynı tasarım |
 | `qbx_management`, `qbx_cityhall`, `qbx_ambulancejob`, `qbx_mechanicjob` `config/client.lua` | `useTarget = true` | E yazıları yerine Sol Alt, NPC'lerle çakışmasın |
 | `qbx_core/config/shared.lua` | `serverName = 'Endcore RP'` | Sunucu adı |
-| `illenium-appearance/shared/config.lua` | `UseTarget = true`, `EnablePedsForShops = false` | Satıcıları `/npckoy` ile kasaya koyuyoruz |
+| `illenium-appearance/shared/config.lua` | `UseTarget = false` ve tüm mağazalarda `usePoly = true`, `EnablePedsForShops = false` | Kıyafetçi / berber / dövme / estetikte mağazanın içinde her yerde [E]; satıcı NPC'sinde (`/npckoy`) Sol Alt da çalışır |
+| `illenium-appearance/shared/theme.lua`, `web/dist/endcore.css` (yeni), `web/dist/index.html`, `fxmanifest.lua` | "endcore" teması + derlenmiş arayüzün üstüne stil: koyu cam panel, kart kart parçalar, mavi sayaçlar ve düğmeler. CSS derlemenin `sc-...` sınıflarına bağlı | Kıyafet menüsü diğer panellerle aynı görünsün |
 | `illenium-appearance/locales/tr.lua` + `fxmanifest.lua` | Türkçe çeviri | Kıyafet editörü Türkçe |
 | `scully_emotemenu/locales/tr.json`, `scully_emotemenu.cfg` | Türkçe çeviri, `pointKey ""` | Emote menüsü Türkçe; B tuşu emniyet kemerine kaldı |
 | `mm_radio/locales/tr.json`, `npwd_qbx_garages/locales/tr.json`, `npwd_qbx_mail/locales/tr.json` | Türkçe çeviri | Telsiz, telefon garajı ve mail Türkçe |

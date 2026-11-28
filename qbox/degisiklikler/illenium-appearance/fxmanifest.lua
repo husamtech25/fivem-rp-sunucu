@@ -91,6 +91,7 @@ shared_scripts {
 
 files {
   "web/dist/index.html",
+  "web/dist/endcore.css", -- [Huso] Endcore görünümü
   "web/dist/assets/*.js"
 }
 

@@ -1,0 +1,138 @@
+/* [Huso] Endcore RP · kıyafet / berber / dövme menüsü görünümü
+   illenium-appearance'ın derlenmiş arayüzünün üstüne giydirilen stil.
+   Sınıf adları (sc-...) bu derlemeye ait; illenium güncellenirse yeniden bakılmalı. */
+
+:root {
+    --ec-vurgu: #3dc8ff;
+    --ec-vurgu-koyu: rgba(61, 200, 255, .14);
+    --ec-zemin: rgba(10, 13, 20, .90);
+    --ec-kart: rgba(255, 255, 255, .04);
+    --ec-cizgi: rgba(255, 255, 255, .08);
+    --ec-yazi: #e9eef7;
+    --ec-soluk: #8a93a6;
+}
+
+#root, #root * { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif !important; }
+
+/* Sol ana panel: koyu cam blok */
+#root .sc-kpDqfm {
+    position: relative;
+    margin: 22px 0 22px 22px !important;
+    padding: 58px 12px 14px 14px !important;
+    max-height: calc(100vh - 44px) !important;
+    width: 410px !important;
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    gap: 10px !important;
+}
+#root .sc-kpDqfm::before {
+    content: 'GÖRÜNÜM · ENDCORE RP';
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--ec-vurgu);
+}
+#root .sc-kpDqfm::after {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: 14px;
+    right: 14px;
+    height: 1px;
+    background: var(--ec-cizgi);
+}
+#root .sc-aXZVg { width: 100% !important; }
+
+/* Bölüm başlıkları (Kıyafetler, Aksesuarlar ...) */
+#root .sc-gEvEer {
+    width: 100% !important;
+    min-height: 46px;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    font-size: 14.5px !important;
+    letter-spacing: .3px;
+    transition: background .15s, border-color .15s, box-shadow .15s !important;
+}
+#root .sc-gEvEer:hover { border-color: rgba(61, 200, 255, .6) !important; }
+#root .sc-gEvEer[class*=" "] span { font-weight: 700 !important; }
+
+/* Her parça: kart */
+#root .sc-eqUAAy { padding-top: 6px; }
+#root .sc-fqkvVR {
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+    padding: 12px 12px 13px !important;
+    background: var(--ec-kart) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    transition: border-color .15s, background .15s !important;
+}
+#root .sc-fqkvVR:hover { border-color: rgba(61, 200, 255, .45) !important; background: rgba(61, 200, 255, .05) !important; }
+#root .sc-fqkvVR > span:first-child {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: var(--ec-yazi) !important;
+    margin-bottom: 8px;
+    width: auto !important;
+}
+
+/* Parça / Doku sayaçları */
+#root .sc-dAlyuH { gap: 10px !important; }
+#root .sc-gsFSXq { flex: 1 1 0 !important; }
+#root .sc-gsFSXq > span { margin-bottom: 5px; }
+#root .sc-gsFSXq > span small:first-child { color: var(--ec-soluk) !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .6px; }
+#root .sc-gsFSXq > span small:last-child { color: var(--ec-vurgu) !important; font-size: 11px !important; font-weight: 600; }
+#root .sc-gsFSXq > div { gap: 4px; }
+#root .sc-gsFSXq button {
+    width: 30px !important;
+    height: 30px !important;
+    flex-shrink: 0;
+    border-radius: 8px !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    background: rgba(255, 255, 255, .05) !important;
+    color: var(--ec-soluk) !important;
+    transition: all .12s !important;
+}
+#root .sc-gsFSXq button:hover { color: var(--ec-vurgu) !important; border-color: rgba(61, 200, 255, .6) !important; background: var(--ec-vurgu-koyu) !important; }
+#root .sc-gsFSXq button svg { fill: currentColor; color: currentColor; }
+#root .sc-gsFSXq input {
+    height: 30px !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    background: rgba(61, 200, 255, .08) !important;
+    color: var(--ec-vurgu) !important;
+    font-weight: 700 !important;
+    text-align: center;
+}
+#root .sc-gsFSXq input:focus { border-color: var(--ec-vurgu) !important; outline: none; }
+
+/* Sağdaki dikey düğmeler (kamera, kıyafet çıkar, döndür, kaydet, çık) */
+#root .sc-jlZhew { margin-top: 22px !important; margin-left: 10px !important; gap: 8px !important; }
+#root .sc-dLMFU, #root .sc-cwHptR, #root .sc-jEACwC {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    background: var(--ec-zemin) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35) !important;
+    transition: all .15s !important;
+}
+#root .sc-dLMFU:hover, #root .sc-cwHptR:hover, #root .sc-jEACwC:hover {
+    border-color: rgba(61, 200, 255, .6) !important;
+    background: rgba(18, 30, 42, .95) !important;
+    box-shadow: 0 0 16px rgba(61, 200, 255, .3) !important;
+}
+#root .sc-dLMFU svg, #root .sc-cwHptR svg, #root .sc-jEACwC svg { color: var(--ec-vurgu); }
+
+/* Kaydırma çubuğu */
+#root ::-webkit-scrollbar { width: 6px; }
+#root ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 3px; }
+#root ::-webkit-scrollbar-thumb:hover { background: rgba(61, 200, 255, .5); }
