@@ -138,7 +138,7 @@
     stroke: var(--devir, #3dc8ff);
     stroke-width: 6;
     stroke-dasharray: 100;
-    transition: stroke-dashoffset .14s linear, stroke .3s ease;
+    transition: stroke-dashoffset .08s linear, stroke .3s ease;
 }
 .eg-parlak-arac .ahud-devir { filter: drop-shadow(0 0 4px var(--devir, #3dc8ff)); }
 .ahud-devir.sinirda { animation: ahud-sinir .25s ease-in-out infinite alternate; }

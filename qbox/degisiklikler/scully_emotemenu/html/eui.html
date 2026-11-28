@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Endcore Emote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="eui.css">
+</head>
+<body>
+    <div id="panel" class="gizli">
+        <header>
+            <div class="baslik">
+                <span class="logo"><i class="fa-solid fa-person-running"></i></span>
+                <div>
+                    <h1>Emote</h1>
+                    <small>Endcore RP</small>
+                </div>
+            </div>
+            <label class="arama">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="ara" type="text" placeholder="Emote ara..." autocomplete="off" spellcheck="false">
+            </label>
+            <button id="kapat" class="ikon-dugme" title="Kapat (ESC)"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="govde">
+            <nav id="sekmeler"></nav>
+            <section>
+                <div class="bolum-ust">
+                    <h2 id="bolum-ad"></h2>
+                    <span id="bolum-sayi"></span>
+                </div>
+                <div id="izgara"></div>
+            </section>
+        </div>
+        <footer>
+            <button data-iptal="emote"><i class="fa-solid fa-hand"></i> Emote'u durdur</button>
+            <button data-iptal="yuruyus"><i class="fa-solid fa-person-walking"></i> Yürüyüşü sıfırla</button>
+            <button data-iptal="ifade"><i class="fa-solid fa-face-meh"></i> İfadeyi sıfırla</button>
+            <span class="ipucu">Üzerine gel: önizleme · Tıkla: oynat</span>
+        </footer>
+    </div>
+    <script src="eui.js"></script>
+</body>
+</html>

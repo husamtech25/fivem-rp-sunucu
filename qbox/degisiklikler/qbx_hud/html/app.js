@@ -1035,6 +1035,7 @@ const vehHud = {
       seatbeltColor: "",
       // [Huso] Endcore araç HUD'u: Lua'dan gelen gerçek değerler
       kmh: 0,
+      kmhGoster: 0,   // ekranda yazan, yumuşatılmış hız
       rpm: 0,
       gear: 1,
       engineOn: false,
@@ -1049,7 +1050,7 @@ const vehHud = {
   computed: {
     // [Huso] Endcore araç HUD'u
     hizSifir() { return '0'.repeat(Math.max(0, 3 - this.hizRakam.length)); },   // 087 gibi: baştaki sıfırlar soluk
-    hizRakam() { return this.kmh > 0 ? String(this.kmh) : ''; },
+    hizRakam() { return this.kmhGoster > 0 ? String(this.kmhGoster) : ''; },
     devirYuzde() { return this.engineOn ? Math.max(0, Math.min(100, this.rpm * 100)) : 0; },
     devirRenk() { return ehudRenk(this.devirYuzde, EHUD_PALET_ARAC.devir); },
     hava() { return this.vehClass === 15 || this.vehClass === 16; },   // helikopter / uçak: vites yerine irtifa
@@ -1081,8 +1082,26 @@ const vehHud = {
     this.listener = window.addEventListener("message", (event) => {
       if (event.data.action === "car") {
         this.vehicleHud(event.data);
+      } else if (event.data.action === "endHiz") {
+        // [Huso] saniyede 20 gelen hızlı hız / devir / vites
+        this.kmh = Number(event.data.kmh) || 0;
+        this.rpm = Number(event.data.rpm) || 0;
+        this.gear = Number(event.data.gear ?? this.gear);
       }
     });
+    // [Huso] Gösterilen hız, gerçek hıza her karede yumuşakça yaklaşır (1'er 1'er akar)
+    let akici = 0;
+    let sonZaman = performance.now();
+    const kare = (simdi) => {
+      const gecen = Math.min(100, simdi - sonZaman);
+      sonZaman = simdi;
+      const fark = this.kmh - akici;
+      akici = Math.abs(fark) < 0.3 ? this.kmh : akici + fark * Math.min(1, gecen / 70);
+      const yuvarlak = Math.round(akici);
+      if (yuvarlak !== this.kmhGoster) this.kmhGoster = yuvarlak;
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
   },
   methods: {
     vehicleHud(data) {
@@ -1090,9 +1109,8 @@ const vehHud = {
       aracDurum.icinde = data.show === true; // [Huso] karakter göstergeleri haritanın yanına dizilsin
       this.speed = data.speed;
       // [Huso] Endcore araç HUD'u
-      this.kmh = Number(data.kmh) || 0;
-      this.rpm = Number(data.rpm) || 0;
-      this.gear = Number(data.gear ?? 1);
+      // hız / devir / vites artık "endHiz" mesajıyla saniyede 20 kez geliyor (yukarıda)
+      if (data.show !== true) { this.kmh = 0; this.rpm = 0; }
       this.engineOn = data.engineOn === true || data.engineOn === 1;
       this.lights = Number(data.lights) || 0;
       this.engineHealth = data.engineHealth === undefined ? this.engineHealth : Number(data.engineHealth);

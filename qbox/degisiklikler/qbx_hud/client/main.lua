@@ -890,6 +890,28 @@ AddEventHandler('ox_inventory:currentWeapon', function(currentWeapon)
     startWeaponStressThread(currentWeapon.hash)
 end)
 
+-- [Huso] Akışkan hız göstergesi: ana döngü 500 ms'de bir çalışıyor, hız 3-5 atlıyordu.
+-- Araçtayken hız / devir / vites saniyede 20 kez gider, arayüz aradaki değerleri yumuşatır.
+CreateThread(function()
+    local sonKmh, sonRpm, sonVites
+    while true do
+        local arac = cache.vehicle
+        if arac and LocalPlayer.state.isLoggedIn and not LocalPlayer.state.invOpen then
+            local kmh = math.floor(GetEntitySpeed(arac) * 36 + 0.5) / 10   -- 0.1 km/s hassasiyet
+            local rpm = math.floor(GetVehicleCurrentRpm(arac) * 100) / 100
+            local vites = GetVehicleCurrentGear(arac)
+            if kmh ~= sonKmh or rpm ~= sonRpm or vites ~= sonVites then
+                sonKmh, sonRpm, sonVites = kmh, rpm, vites
+                SendNUIMessage({ action = 'endHiz', kmh = kmh, rpm = rpm, gear = vites })
+            end
+            Wait(50)
+        else
+            sonKmh = nil
+            Wait(500)
+        end
+    end
+end)
+
 -- Stress Screen Effects
 
 local function getBlurIntensity(stresslevel)

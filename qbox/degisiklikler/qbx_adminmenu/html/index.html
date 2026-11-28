@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Endcore Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div id="panel" class="gizli">
+        <header>
+            <button id="geri" class="ikon-dugme" title="Geri (Backspace)"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="baslik">
+                <small>Endcore RP · Yönetim</small>
+                <h1 id="baslik">Admin</h1>
+            </div>
+            <button id="kapat" class="ikon-dugme kapat" title="Kapat (ESC)"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <label id="arama" class="arama">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="ara" type="text" placeholder="Ara..." autocomplete="off" spellcheck="false">
+        </label>
+        <div id="izgara"></div>
+        <footer>
+            <span><kbd>ESC</kbd> kapat</span>
+            <span><kbd>Backspace</kbd> geri</span>
+            <span><kbd>◀ ▶</kbd> seçenek değiştir</span>
+        </footer>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
