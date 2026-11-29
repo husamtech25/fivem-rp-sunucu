@@ -66,10 +66,24 @@ local function menuyuGonder(id, baslangic)
     })
 end
 
+-- [Huso] Menü ESC ile kapanınca oyun aynı tuşa basılmış sayıp haritayı (duraklatma menüsünü) açmasın
+local function escEngelle()
+    CreateThread(function()
+        local bitis = GetGameTimer() + 600
+        while GetGameTimer() < bitis do
+            DisableControlAction(0, 200, true)   -- ESC / duraklat
+            DisableControlAction(0, 199, true)   -- P / harita
+            DisableControlAction(0, 322, true)   -- ESC
+            Wait(0)
+        end
+    end)
+end
+
 local function gizle()
     kameraBirak()
     acikMenu = nil
     SetNuiFocus(false, false)
+    escEngelle()
     SendNUIMessage({ action = 'endAdmin', ac = false })
 end
 

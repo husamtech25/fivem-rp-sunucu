@@ -1,0 +1,157 @@
+/* [Huso] Endcore RP · envanter görünümü (ox_inventory index.css'in üstüne)
+   HUD / emote / admin / araç / kıyafet paneliyle aynı renkler. */
+
+:root {
+    --ec-vurgu: #3dc8ff;
+    --ec-vurgu-koyu: rgba(61, 200, 255, .14);
+    --ec-zemin: rgba(10, 13, 20, .90);
+    --ec-kart: rgba(255, 255, 255, .045);
+    --ec-cizgi: rgba(255, 255, 255, .08);
+    --ec-yazi: #e9eef7;
+    --ec-soluk: #8a93a6;
+}
+
+body, .app-wrapper, .app-wrapper p, .app-wrapper input, .app-wrapper button,
+.inventory-slot-label-text, .inventory-slot-number, .tooltip-wrapper, .context-menu-list {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif !important;
+}
+.app-wrapper { color: var(--ec-yazi); }
+
+/* Sol / sağ envanter: koyu cam blok */
+.inventory-wrapper { gap: 22px; }
+.inventory-grid-wrapper {
+    gap: 10px;
+    padding: 16px 16px 18px;
+    background: var(--ec-zemin);
+    border: 1px solid var(--ec-cizgi);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.inventory-grid-header-wrapper { align-items: baseline; padding: 0 2px; }
+.inventory-grid-header-wrapper p:first-child { font-size: 15px; font-weight: 700; letter-spacing: .2px; color: var(--ec-yazi); }
+.inventory-grid-header-wrapper p:last-child { font-size: 12.5px; font-weight: 600; color: var(--ec-vurgu); }
+
+/* Ağırlık çubuğu */
+.weight-bar { height: 6px; border: none; border-radius: 4px; background: rgba(255, 255, 255, .07); }
+.weight-bar > div { border-radius: 4px; box-shadow: 0 0 8px rgba(61, 200, 255, .35); }
+
+/* Izgara */
+.inventory-grid-container { gap: 6px; padding-right: 4px; }
+.inventory-grid-container::-webkit-scrollbar { width: 5px; }
+.inventory-grid-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 3px; }
+.inventory-grid-container::-webkit-scrollbar-thumb:hover { background: rgba(61, 200, 255, .5); }
+
+/* Eşya kutuları */
+.inventory-slot, .hotbar-item-slot, .item-notification-item-box {
+    background-color: var(--ec-kart);
+    border: 1px solid var(--ec-cizgi);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color .12s, background-color .12s, box-shadow .12s;
+}
+.inventory-slot:hover {
+    border-color: rgba(61, 200, 255, .6);
+    background-color: rgba(61, 200, 255, .08);
+    box-shadow: 0 0 14px rgba(61, 200, 255, .18);
+}
+.inventory-slot-label-box {
+    background: linear-gradient(180deg, rgba(8, 11, 18, .0), rgba(8, 11, 18, .85));
+    border-top: none;
+    border-radius: 0 0 9px 9px;
+}
+.inventory-slot-label-text {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    color: var(--ec-yazi);
+    padding: 3px 5px 4px;
+}
+.item-slot-info-wrapper p, .item-slot-wrapper p { color: var(--ec-soluk); font-size: 11px; font-weight: 600; }
+.item-slot-currency-wrapper p, .item-slot-price-wrapper p { color: var(--ec-vurgu); text-shadow: none; font-weight: 700; }
+
+/* Hızlı slot numarası (1-5) */
+.inventory-slot-number {
+    background: var(--ec-vurgu);
+    color: #08101a;
+    font-weight: 800;
+    font-size: 11px;
+    height: auto;
+    padding: 2px 6px;
+    border-radius: 0 0 8px 0;
+}
+
+/* Dayanıklılık çubuğu */
+.durability-bar { height: 3px; background: rgba(255, 255, 255, .08); }
+
+/* Ortadaki düğmeler (miktar, kullan, ver, kapat) */
+.inventory-control .inventory-control-wrapper { gap: 10px; }
+.inventory-control .inventory-control-input {
+    width: 150px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--ec-cizgi);
+    background: var(--ec-zemin);
+    color: var(--ec-vurgu);
+    font-weight: 700;
+    font-size: 16px;
+}
+.inventory-control .inventory-control-input:focus-within { border-color: var(--ec-vurgu); background: var(--ec-zemin); }
+.inventory-control .inventory-control-button {
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--ec-cizgi);
+    background: var(--ec-zemin);
+    color: var(--ec-yazi);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.inventory-control .inventory-control-button:hover {
+    border-color: rgba(61, 200, 255, .6);
+    background: rgba(18, 30, 42, .95);
+    color: var(--ec-vurgu);
+    box-shadow: 0 0 16px rgba(61, 200, 255, .25);
+}
+
+/* Bilgi kutusu (eşyanın üstüne gelince) ve sağ tık menüsü */
+.tooltip-wrapper, .context-menu-list {
+    background: rgba(10, 13, 20, .96);
+    border: 1px solid var(--ec-cizgi);
+    border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .5);
+    color: var(--ec-yazi);
+}
+.tooltip-wrapper { padding: 10px 12px; width: 220px; }
+.tooltip-header-wrapper p { color: var(--ec-yazi); font-weight: 700; }
+.tooltip-description, .tooltip-wrapper p { color: var(--ec-soluk); }
+.tooltip-wrapper .divider, .context-menu-list .divider { background: var(--ec-cizgi); }
+.context-menu-item { border-radius: 8px; color: var(--ec-yazi); }
+.context-menu-item:hover { background: var(--ec-vurgu-koyu) !important; color: var(--ec-vurgu); }
+
+/* Hızlı slot çubuğu (envanter kapalıyken) */
+.hotbar-container { gap: 6px; }
+.hotbar-item-slot { background-color: rgba(10, 13, 20, .82); }
+
+/* Eşya bildirimleri (eklendi / kullanıldı) */
+.item-notification-container { gap: 6px; }
+.item-notification-action-box {
+    background: var(--ec-vurgu);
+    color: #08101a;
+    font-weight: 800;
+    border-radius: 0;
+}
+
+/* Sağ alttaki "i" düğmesi ve kısayol penceresi */
+.useful-controls-button {
+    background-color: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+}
+.useful-controls-button:hover { border-color: rgba(61, 200, 255, .6) !important; box-shadow: 0 0 14px rgba(61, 200, 255, .25); }
+.useful-controls-dialog {
+    background: rgba(10, 13, 20, .96) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 16px !important;
+    color: var(--ec-yazi) !important;
+}

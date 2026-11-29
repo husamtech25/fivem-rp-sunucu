@@ -1,0 +1,55 @@
+/* [Huso] Endcore RP · Sol Alt (ox_target) görünümü — style.css'in üstüne */
+
+:root {
+    --color-default: #c9d0dc;
+    --color-hover: #ffffff;
+    --ec-vurgu: #3dc8ff;
+}
+
+/* Ortadaki göz: bir şeye bakınca mavi parlar */
+#eye svg { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .8)); }
+#eye .eye-hover, .eye-hover { fill: var(--ec-vurgu) !important; filter: drop-shadow(0 0 6px rgba(61, 200, 255, .8)); }
+
+#options-wrapper { left: calc(50% + 22pt); display: flex; flex-direction: column; gap: 5px; }
+
+.option-container {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif !important;
+    width: auto !important;
+    min-width: 170px;
+    max-width: 280px;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 14px 8px 8px;
+    gap: 10px;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    color: var(--color-default);
+    background: rgba(10, 13, 20, .9) !important;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 11px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+    transition: background .12s, border-color .12s, box-shadow .12s, transform .12s !important;
+}
+.option-container:hover {
+    margin-left: 0 !important;
+    transform: translateX(4px);
+    color: var(--color-hover);
+    background: rgba(16, 28, 40, .96) !important;
+    border-color: rgba(61, 200, 255, .6);
+    box-shadow: 0 0 16px rgba(61, 200, 255, .22);
+}
+.option-icon {
+    width: 28px !important;
+    height: 28px;
+    margin: 0 !important;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    border-radius: 8px;
+    background: rgba(61, 200, 255, .12);
+    color: var(--ec-vurgu) !important;
+}
+.option-container:hover .option-icon { background: rgba(61, 200, 255, .25); box-shadow: 0 0 10px rgba(61, 200, 255, .35); }
+.option-label { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

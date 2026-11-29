@@ -113,12 +113,26 @@ local function gonder()
     SendNUIMessage({ action = 'arac', ac = true, veri = durum(arac) })
 end
 
+-- Menü ESC ile kapanınca oyun aynı tuşa basılmış sayıp haritayı (duraklatma menüsünü) açmasın
+local function escEngelle()
+    CreateThread(function()
+        local bitis = GetGameTimer() + 600
+        while GetGameTimer() < bitis do
+            DisableControlAction(0, 200, true)   -- ESC / duraklat
+            DisableControlAction(0, 199, true)   -- P / harita
+            DisableControlAction(0, 322, true)   -- ESC
+            Wait(0)
+        end
+    end)
+end
+
 local function kapat()
     if not acik then return end
     kameraBirak()
     acik = false
     arac = nil
     SetNuiFocus(false, false)
+    escEngelle()
     SendNUIMessage({ action = 'arac', ac = false })
 end
 

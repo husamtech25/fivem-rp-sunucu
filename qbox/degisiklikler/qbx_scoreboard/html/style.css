@@ -1,0 +1,73 @@
+/* [Huso] Endcore RP · skor tablosu (eski hali: yedekler/qbx_scoreboard_orijinal) */
+:root {
+  --ec-vurgu: #3dc8ff;
+  --ec-zemin: rgba(10, 13, 20, .92);
+  --ec-cizgi: rgba(255, 255, 255, .08);
+  --ec-yazi: #e9eef7;
+  --ec-soluk: #8a93a6;
+}
+
+.container {
+  height: 100vh;
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+}
+
+.scoreboard-block {
+  display: none;
+  position: absolute;
+  right: 2.2vw;
+  top: 26vh;
+  width: 320px;
+  height: fit-content;
+  padding: 16px 14px 14px;
+  background: var(--ec-zemin);
+  border: 1px solid var(--ec-cizgi);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.scoreboard-header {
+  position: relative;
+  padding: 0 4px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--ec-cizgi);
+}
+.scoreboard-header > p {
+  color: var(--ec-vurgu);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.scoreboard-info { display: flex; flex-direction: column; gap: 6px; }
+
+.scoreboard-info-beam {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, .04) !important;
+  border: 1px solid var(--ec-cizgi);
+  border-radius: 11px;
+}
+/* son satır: toplam oyuncu */
+.scoreboard-info-beam:last-child {
+  background: rgba(61, 200, 255, .12) !important;
+  border-color: rgba(61, 200, 255, .4);
+}
+
+.info-beam-title, .info-beam-title-players, .info-beam-status { position: static; line-height: 1; }
+.info-beam-title p, .info-beam-title-players p {
+  color: var(--ec-yazi);
+  font-size: 13px;
+  font-weight: 600;
+}
+.info-beam-status { font-size: 14px; }
+#total-players p { color: var(--ec-vurgu); font-weight: 700; font-size: 13px; }
+
+.fa-times { color: #ff4d6d; }
+.fa-check { color: #34d17a; }
+.fa-clock { color: #ffd23d; }

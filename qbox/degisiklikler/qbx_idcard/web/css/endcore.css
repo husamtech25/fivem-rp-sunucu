@@ -1,0 +1,290 @@
+/* [Huso] Endcore RP · kimlik kartı (Los Santos City Government tasarımı)
+   index.html bu dosyayı tek başına yükler (eski css/style.css artık kullanılmıyor). */
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+body {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 2.4vw;
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+}
+
+/* ---------- Kart ---------- */
+#um-idcard {
+    visibility: hidden;
+    position: relative;
+    width: 540px;
+    aspect-ratio: 1.586;   /* gerçek kimlik kartı oranı */
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    color: #0d1424;
+    /* açık zemin + ince güvenlik dalgaları */
+    background-color: #e8ecf4 !important;
+    background-image:
+        repeating-radial-gradient(circle at 78% 62%, rgba(40, 60, 110, .055) 0 1px, transparent 1px 7px),
+        linear-gradient(115deg, #f3f5fa 0%, #e6ebf4 45%, #d9e0ee 100%) !important;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+}
+
+/* ---------- Üst şerit ---------- */
+.k-ust {
+    --ust: #0f1c38;
+    --ust2: #1a2b52;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 92px;
+    flex-shrink: 0;
+    padding: 0 16px;
+    background: linear-gradient(100deg, var(--ust) 0%, var(--ust2) 60%);
+    color: #fff;
+}
+#um-idcard[data-tur="weaponlicense"] .k-ust { --ust: #10301f; --ust2: #1a4a2f; }
+#um-idcard[data-tur="lawyerpass"] .k-ust { --ust: #3a2c10; --ust2: #5a4419; }
+
+.k-muhur { width: 68px; height: 68px; flex-shrink: 0; color: #e3e9f6; position: relative; z-index: 2; }
+.k-baslik { position: relative; z-index: 2; }
+.k-b1 { font-size: 24px; font-weight: 800; letter-spacing: 1px; line-height: 1; }
+.k-b2 { margin-top: 3px; font-size: 11px; font-weight: 500; letter-spacing: 3.4px; color: #d3dbec; }
+.k-b3 {
+    display: inline-block;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: #b6c3de;
+}
+
+.k-sehir {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(180deg, #c7d2ea 0%, #e4e9f4 100%);
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+    overflow: hidden;
+}
+.k-sehir::before {   /* çapraz ince çizgi */
+    content: '';
+    position: absolute; top: 0; bottom: 0; left: 6%;
+    width: 10px;
+    background: rgba(15, 28, 56, .25);
+    transform: skewX(-14deg);
+}
+.k-sehir svg { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; }
+.k-slogan { position: absolute; top: 8px; right: 12px; z-index: 2; font-size: 8.5px; font-weight: 700; letter-spacing: 2px; color: #1e2d50; }
+
+/* ---------- Gövde ---------- */
+.k-govde {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: 112px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: "foto bilgi" "kod imza";
+    column-gap: 18px;
+    row-gap: 8px;
+    padding: 12px 18px 10px;
+}
+.k-filigran {
+    position: absolute;
+    right: 18px; top: 10px;
+    width: 150px; height: 150px;
+    color: rgba(30, 45, 80, .11);
+    pointer-events: none;
+}
+
+.k-foto {
+    grid-area: foto;
+    position: relative;
+    width: 112px; height: 142px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #6b7385, #3e4556);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+}
+.k-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-foto .k-siluet { position: absolute; left: 0; bottom: 0; width: 100%; height: 88%; display: none; }
+.k-foto.bos img { display: none; }
+.k-foto.bos .k-siluet { display: block; }
+
+.k-bilgi {
+    grid-area: bilgi;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 16px;
+    align-content: start;
+}
+.k-genis { grid-column: 1 / -1; }
+.k-alan { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.k-etiket { font-size: 8.5px; font-weight: 700; letter-spacing: 1.2px; color: #273452; text-transform: uppercase; }
+.k-deger { font-size: 14.5px; font-weight: 700; color: #0b1222; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-ad { font-size: 19px; }
+#citizenid { letter-spacing: 1px; }
+
+.k-kodlar { grid-area: kod; grid-column: 1 / span 2; display: flex; align-items: flex-end; gap: 10px; width: 250px; }
+.k-barkod { width: 180px; height: 34px; }
+.k-kare { width: 34px; height: 34px; }
+
+.k-imza {
+    grid-area: imza;
+    justify-self: end;
+    align-self: end;
+    width: 180px;
+    text-align: center;
+}
+#sign { display: block; font-family: 'Alex Brush', cursive; font-size: 24px; line-height: 1; color: #10172a; white-space: nowrap; }
+.k-imza-cizgi { height: 1px; margin: 4px 0 4px; background: #1b2540; }
+.k-imza-yazi { font-size: 8px; font-weight: 600; letter-spacing: 2px; color: #273452; }
+
+/* Polis rozeti (görevli kartlarında) */
+#badge {
+    display: none;
+    position: absolute;
+    top: 10px; right: 18px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+#badge img { width: auto; height: 52px; }
+#badge #badgegrade {
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: #0f1c38;
+    color: #dfe6f5;
+    font-size: 11px;
+    font-weight: 700;
+}
+.k-gizli { display: none; }
+
+/* ---------- Alt şerit ---------- */
+.k-alt {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0 20px;
+    background: #0f1c38;
+}
+.k-alt::before, .k-alt::after { content: ''; flex: 1; height: 1px; background: rgba(182, 195, 222, .45); }
+.k-alt span { font-size: 9.5px; font-weight: 600; letter-spacing: 6px; color: #9fb0d0; }
+#um-idcard[data-tur="weaponlicense"] .k-alt { background: #10301f; }
+#um-idcard[data-tur="lawyerpass"] .k-alt { background: #3a2c10; }
+
+/* =====================================================================
+   [Huso] Sürücü belgesi (driver_license): aynı kart, farklı düzen
+   ===================================================================== */
+#um-idcard:not([data-tur="driver_license"]) .sadece-ehliyet { display: none !important; }
+#um-idcard[data-tur="driver_license"] .sadece-kimlik { display: none !important; }
+
+#um-idcard[data-tur="driver_license"] {
+    background-color: #dfe6f6 !important;
+    background-image:
+        repeating-radial-gradient(circle at 20% 110%, rgba(50, 80, 160, .07) 0 1px, transparent 1px 8px),
+        linear-gradient(115deg, #eef2fb 0%, #d9e2f5 50%, #c6d3ef 100%) !important;
+}
+#um-idcard[data-tur="driver_license"] .k-ust { --ust: #122756; --ust2: #1d3b7c; }
+#um-idcard[data-tur="driver_license"] .k-sehir { background: linear-gradient(180deg, #b9c9ec 0%, #dde5f6 100%); }
+#um-idcard[data-tur="driver_license"] .k-b2 { font-size: 15px; font-weight: 700; letter-spacing: 2.6px; color: #e6ecf8; }
+
+/* gövde: foto | bilgiler | kategoriler ; alt: barkod | imza + LS paneli */
+#um-idcard[data-tur="driver_license"] .k-govde {
+    grid-template-columns: 112px 1fr 150px;
+    grid-template-areas: "foto bilgi kat" "kod imza imza";
+    column-gap: 14px;
+    padding-bottom: 12px;
+}
+#um-idcard[data-tur="driver_license"] .k-bilgi { grid-template-columns: 1fr; gap: 5px; }
+#um-idcard[data-tur="driver_license"] .k-dogum { order: 3; }
+#um-idcard[data-tur="driver_license"] .k-gec { order: 4; }
+#um-idcard[data-tur="driver_license"] .k-filigran { right: 6px; top: 8px; color: rgba(40, 70, 150, .12); }
+
+.e-kat {
+    grid-area: kat;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 12px;
+    border-left: 1.5px solid #1b2f63;
+    position: relative;
+}
+.e-kat-baslik {
+    align-self: flex-start;
+    margin-bottom: 3px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #15295a;
+    color: #e8eefa;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+}
+.e-satir {
+    display: grid;
+    grid-template-columns: 34px 16px 14px;
+    align-items: center;
+    gap: 10px;
+    height: 20px;
+    border-bottom: 1px solid rgba(21, 41, 90, .25);
+}
+.e-satir:last-child { border-bottom: none; }
+.e-satir svg { width: 34px; height: 17px; fill: #15295a; stroke: #15295a; }
+.e-satir b { font-size: 15px; font-weight: 800; color: #0b1730; }
+.e-satir i {
+    width: 13px; height: 13px;
+    border: 1.6px solid #15295a;
+    border-radius: 3px;
+    display: grid; place-items: center;
+    font-style: normal;
+}
+.e-satir.var i { background: #15295a; }
+.e-satir.var i::after { content: '✓'; color: #fff; font-size: 10px; font-weight: 800; line-height: 1; }
+
+#um-idcard[data-tur="driver_license"] .k-kodlar { width: auto; }
+#um-idcard[data-tur="driver_license"] .k-barkod { width: 112px; height: 40px; }
+
+#um-idcard[data-tur="driver_license"] .k-imza {
+    grid-area: imza;
+    justify-self: stretch;
+    width: auto;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #122756 0%, #1d3b7c 100%);
+    overflow: hidden;
+}
+.k-imza-blok { width: 100%; text-align: center; }
+#um-idcard[data-tur="driver_license"] .k-imza-blok { flex: 1; }
+#um-idcard[data-tur="driver_license"] #sign { color: #fff; font-size: 21px; }
+#um-idcard[data-tur="driver_license"] .k-imza-cizgi { background: rgba(255, 255, 255, .55); margin: 2px 10px 2px; }
+#um-idcard[data-tur="driver_license"] .k-imza-yazi { color: #c9d4ee; }
+.e-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding-left: 18px;
+    margin-left: 6px;
+    position: relative;
+}
+.e-logo::before {   /* çapraz ayırıcı */
+    content: '';
+    position: absolute; left: 0; top: -4px; bottom: -4px;
+    width: 1.5px;
+    background: rgba(255, 255, 255, .35);
+    transform: skewX(-18deg);
+}
+.e-ls { font-size: 25px; font-weight: 900; font-style: italic; letter-spacing: -2px; color: #fff; }
+.e-logo-yazi { font-size: 8.5px; font-weight: 600; letter-spacing: 1.2px; line-height: 1.35; color: #e6ecf8; }

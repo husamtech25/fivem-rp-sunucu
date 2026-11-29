@@ -1,0 +1,174 @@
+/* [Huso] Endcore RP · ox_lib görünümü (bildirim, liste menüsü, pencereler, [E], ilerleme, radyal)
+   mantine-<hash> sınıfları bu derlemeye ait; ox_lib güncellenirse yeniden bakılmalı.
+   mantine-Modal-*, mantine-Input-* gibi sabit sınıflar her sürümde aynı. */
+
+:root {
+    --ec-vurgu: #3dc8ff;
+    --ec-vurgu-koyu: rgba(61, 200, 255, .14);
+    --ec-zemin: rgba(10, 13, 20, .92);
+    --ec-zemin-kati: rgb(12, 16, 24);
+    --ec-kart: rgba(255, 255, 255, .05);
+    --ec-cizgi: rgba(255, 255, 255, .09);
+    --ec-yazi: #e9eef7;
+    --ec-soluk: #8a93a6;
+    --ec-golge: 0 16px 44px rgba(0, 0, 0, .5);
+}
+#root, #root *, .mantine-Modal-root, .mantine-Modal-root *, .mantine-Popover-dropdown, .mantine-Select-dropdown {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif !important;
+}
+
+/* ---------- Bildirimler (sağ üst) ---------- */
+.mantine-xcllmb {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--ec-golge) !important;
+    padding: 12px 14px !important;
+    color: var(--ec-yazi) !important;
+}
+.mantine-xcllmb .mantine-Text-root { font-weight: 700 !important; color: var(--ec-yazi) !important; }
+.mantine-xcllmb .description, .mantine-xcllmb .description p { color: #b9c1d0 !important; font-size: 13px !important; }
+
+/* ---------- [E] yazısı ---------- */
+.mantine-mao4ly {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-left: 3px solid var(--ec-vurgu) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--ec-golge) !important;
+    padding: 10px 14px !important;
+    color: var(--ec-yazi) !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Liste menüsü (garaj, mağaza, anahtar ... lib.registerContext) ---------- */
+.mantine-s0g7yr { width: 340px !important; }
+.mantine-1w0s1is { gap: 6px !important; margin-bottom: 6px !important; }
+.mantine-17g56al {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--ec-golge) !important;
+    padding: 10px 14px !important;
+}
+.mantine-17g56al .mantine-Text-root, .mantine-17g56al p { color: var(--ec-vurgu) !important; font-weight: 700 !important; letter-spacing: .3px; }
+.mantine-uq2072 {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    color: var(--ec-soluk) !important;
+}
+.mantine-uq2072:hover { background: rgba(255, 77, 109, .22) !important; border-color: rgba(255, 77, 109, .5) !important; color: #fff !important; }
+.mantine-16x24zu { gap: 6px !important; }
+.mantine-1oyb3o9 {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .35) !important;
+    transition: border-color .12s, background .12s, box-shadow .12s !important;
+}
+.mantine-1oyb3o9:not(:disabled):hover {
+    border-color: rgba(61, 200, 255, .6) !important;
+    background: rgba(16, 28, 40, .95) !important;
+    box-shadow: 0 0 16px rgba(61, 200, 255, .22) !important;
+}
+.mantine-1oyb3o9:disabled, .mantine-1oyb3o9[data-disabled] { opacity: .45 !important; background: var(--ec-zemin) !important; }
+.mantine-1oyb3o9 .mantine-Text-root { color: var(--ec-yazi) !important; }
+.mantine-133rf5d, .mantine-133rf5d p { font-weight: 700 !important; }
+.mantine-nmrmxh, .mantine-nmrmxh p, .mantine-clfcje, .mantine-clfcje p { color: var(--ec-soluk) !important; }
+.mantine-vyozc0 svg, .mantine-tjyrhp svg { color: var(--ec-vurgu) !important; }
+.mantine-1i9itsp { background: rgba(255, 255, 255, .08) !important; border-radius: 4px !important; }
+.mantine-1oo1vj4 { background: var(--ec-vurgu) !important; box-shadow: 0 0 8px rgba(61, 200, 255, .4); }
+
+/* Menü öğesinin yanında açılan bilgi kutusu */
+.mantine-HoverCard-dropdown, .mantine-Popover-dropdown {
+    background: rgba(10, 13, 20, .97) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--ec-golge) !important;
+    color: var(--ec-yazi) !important;
+}
+
+/* ---------- Pencereler (yazı girme / onay: lib.inputDialog, lib.alertDialog) ---------- */
+.mantine-Modal-overlay { background: rgba(4, 6, 10, .55) !important; backdrop-filter: blur(2px); }
+.mantine-Modal-modal {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    padding: 18px !important;
+}
+.mantine-Modal-header { background: transparent !important; padding-bottom: 10px !important; margin-bottom: 12px !important; border-bottom: 1px solid var(--ec-cizgi); }
+.mantine-Modal-title { color: var(--ec-yazi) !important; font-size: 17px !important; font-weight: 700 !important; }
+.mantine-Modal-body { color: #c9d0dc !important; }
+.mantine-Modal-close { color: var(--ec-soluk) !important; border-radius: 8px !important; }
+.mantine-Modal-close:hover { background: rgba(255, 77, 109, .2) !important; color: #fff !important; }
+
+.mantine-InputWrapper-label { color: var(--ec-soluk) !important; font-size: 12px !important; font-weight: 600 !important; margin-bottom: 4px !important; }
+.mantine-InputWrapper-description { color: #6f7889 !important; }
+.mantine-Input-input, .mantine-Textarea-input {
+    background: rgba(255, 255, 255, .05) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 10px !important;
+    color: var(--ec-yazi) !important;
+    transition: border-color .12s;
+}
+.mantine-Input-input:focus, .mantine-Input-input:focus-within, .mantine-Textarea-input:focus { border-color: var(--ec-vurgu) !important; }
+.mantine-Input-icon, .mantine-Input-rightSection { color: var(--ec-vurgu) !important; }
+.mantine-NumberInput-control { border-color: var(--ec-cizgi) !important; color: var(--ec-soluk) !important; }
+.mantine-Select-dropdown, .mantine-MultiSelect-dropdown {
+    background: rgba(10, 13, 20, .98) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+}
+.mantine-Select-item, .mantine-MultiSelect-item { border-radius: 8px !important; color: var(--ec-yazi) !important; }
+.mantine-Select-item[data-hovered], .mantine-MultiSelect-item[data-hovered] { background: var(--ec-vurgu-koyu) !important; }
+.mantine-Select-item[data-selected], .mantine-MultiSelect-item[data-selected] { background: var(--ec-vurgu) !important; color: #08101a !important; }
+.mantine-Checkbox-input { background: rgba(255, 255, 255, .05) !important; border-color: var(--ec-cizgi) !important; border-radius: 6px !important; }
+.mantine-Checkbox-input:checked { background: var(--ec-vurgu) !important; border-color: var(--ec-vurgu) !important; }
+.mantine-Checkbox-label { color: var(--ec-yazi) !important; }
+.mantine-Slider-bar { background: var(--ec-vurgu) !important; }
+.mantine-Slider-thumb { border-color: var(--ec-vurgu) !important; background: var(--ec-zemin-kati) !important; }
+.mantine-Slider-track::before { background: rgba(255, 255, 255, .1) !important; }
+
+/* Pencere düğmeleri (Onayla / İptal) */
+.mantine-Modal-modal .mantine-Button-root {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px;
+    transition: all .12s !important;
+}
+.mantine-Modal-modal .mantine-Button-root {
+    background: rgba(255, 255, 255, .05) !important;
+    color: var(--ec-yazi) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+}
+/* Onay düğmesi: formda submit, uyarıda en sondaki */
+.mantine-Modal-modal .mantine-Button-root[type="submit"], .mantine-Modal-modal .mantine-Button-root:last-child {
+    background: var(--ec-vurgu) !important;
+    color: #08101a !important;
+    border: 1px solid var(--ec-vurgu) !important;
+}
+.mantine-Modal-modal .mantine-Button-root:hover { filter: brightness(1.1); box-shadow: 0 0 14px rgba(61, 200, 255, .25); }
+
+/* ---------- İlerleme çubuğu (tamir, kullanma ...) ---------- */
+.mantine-1olnuag {
+    background: var(--ec-zemin) !important;
+    border: 1px solid var(--ec-cizgi) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--ec-golge) !important;
+    height: 38px !important;
+    overflow: hidden !important;
+}
+.mantine-1yfkjku {
+    background: linear-gradient(90deg, rgba(61, 200, 255, .35), rgba(61, 200, 255, .75)) !important;
+    box-shadow: 0 0 14px rgba(61, 200, 255, .45) !important;
+}
+.mantine-1sz6a8g { color: #fff !important; font-weight: 700 !important; letter-spacing: .4px; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+
+/* ---------- Radyal menü ---------- */
+.mantine-u3jc7n { fill: rgb(12, 16, 24) !important; }
+.mantine-187t1t, .mantine-187t1t > path { fill: rgba(12, 16, 24, .94) !important; stroke: rgba(255, 255, 255, .06); stroke-width: 1; transition: fill .12s; }
+.mantine-187t1t:hover, .mantine-187t1t:hover > path { fill: rgb(18, 40, 56) !important; }
+.mantine-187t1t:hover text, .mantine-187t1t:hover svg path { fill: var(--ec-vurgu) !important; }
+.mantine-1udet4z svg { color: var(--ec-vurgu) !important; }
