@@ -5,3 +5,6 @@ server.cfg
 # Oyuncu verileri
 konumlar.json
 indeksler.json
+# Veritabani yedekleri (oyuncu verisi)
+*.sql.bak
+yedekler/

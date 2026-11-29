@@ -16,7 +16,8 @@ Hazır Qbox scriptlerinin tamamı burada değil; onlar kendi GitHub depolarında
 | `qbox/cfg` | `ox.cfg`, `permissions.cfg` ve lisans anahtarı silinmiş `server.cfg.ornek` |
 | `qbox/sql/mrpd_kapilar.sql` | MRPD'nin 31 kapı kilidi (ox_doorlock tablosuna) |
 | `ilk-sunucu` | Framework'süz ilk sunucuda Lua öğrenirken yazdığımız scriptler |
-| `SunucuyuBaslat.bat` | Sunucuyu kendi penceresinde başlatır |
+| `SunucuyuBaslat.bat` | Önce veritabanını yedekler, sonra sunucuyu kendi penceresinde başlatır |
+| `VeritabaniYedekle.bat` | MariaDB yedeği: `yedekler/veritabani/Qbox_0969A6_TARİH.sql`, 14 günden eskileri siler. Elle de çalıştırılabilir |
 
 ## NPC türleri (`/npckoy <tür>`, admin)
 
