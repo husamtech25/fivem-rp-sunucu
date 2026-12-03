@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Endcore Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="market" class="gizli">
+        <!-- Üst -->
+        <header>
+            <span class="logo"><i class="fa-solid fa-store"></i></span>
+            <div class="baslik">
+                <small>Endcore RP · Alışveriş</small>
+                <h1 id="magaza">Market</h1>
+            </div>
+            <label class="arama">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="ara" type="text" placeholder="Ürün ara..." autocomplete="off" spellcheck="false">
+            </label>
+            <div class="bakiye">
+                <span class="cip nakit"><i class="fa-solid fa-money-bill-wave"></i><small>Nakit</small><b id="bNakit">$0</b></span>
+                <span class="cip banka"><i class="fa-solid fa-building-columns"></i><small>Banka</small><b id="bBanka">$0</b></span>
+            </div>
+            <button id="kapat" class="ikon-dugme" title="Kapat (ESC)"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+
+        <div class="govde">
+            <nav id="kategoriler"></nav>
+
+            <section class="vitrin">
+                <div class="vitrin-ust"><h2 id="bolum">Tümü</h2><span id="sayi"></span></div>
+                <div id="urunler"></div>
+            </section>
+
+            <!-- Sepet + ödeme -->
+            <aside class="sepet">
+                <div class="sepet-ust">
+                    <h2><i class="fa-solid fa-basket-shopping"></i> Sepet</h2>
+                    <button id="temizle" class="metin-dugme">Temizle</button>
+                </div>
+                <div id="sepetListe"></div>
+
+                <div class="ozet">
+                    <div class="satir"><span>Ara toplam</span><span id="araToplam">$0</span></div>
+                    <div class="satir soluk"><span id="kdvYazi">KDV (%20, dahil)</span><span id="kdv">$0</span></div>
+                    <div class="satir toplam"><span>Toplam</span><span id="toplam">$0</span></div>
+                </div>
+
+                <div class="odeme-secim">
+                    <button class="odeme secili" data-odeme="nakit"><i class="fa-solid fa-money-bill-wave"></i><span>Nakit</span><small id="oNakit">$0</small></button>
+                    <button class="odeme" data-odeme="kart"><i class="fa-solid fa-credit-card"></i><span>Banka kartı</span><small id="oBanka">$0</small></button>
+                </div>
+                <div id="uyari" class="uyari gizli"></div>
+                <button id="ode" class="ode-dugme" disabled><i class="fa-solid fa-lock"></i> <span id="odeYazi">Sepet boş</span></button>
+            </aside>
+        </div>
+
+        <!-- Ödeme alınıyor -->
+        <div id="isleniyor" class="katman gizli">
+            <div class="isleniyor-kutu">
+                <div class="donen"></div>
+                <b id="isleniyorYazi">Ödeme alınıyor...</b>
+                <small>Lütfen bekle</small>
+            </div>
+        </div>
+
+        <!-- Kartla ödeme: POS cihazı (kart seç + şifre) -->
+        <div id="pos" class="katman gizli">
+            <div class="pos">
+                <div class="pos-ekran">
+                    <div class="pos-ust"><i class="fa-solid fa-credit-card"></i> ENDBANK · POS</div>
+                    <div class="pos-tutar" id="posTutar">$0</div>
+                    <div class="pos-kartlar" id="posKartlar"></div>
+                    <div class="pos-yazi" id="posYazi">Kart şifrenizi girin</div>
+                    <div class="pos-noktalar" id="posNoktalar"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="pos-tuslar" id="posTuslar"></div>
+                <button id="posIptal" class="pos-iptal">İptal</button>
+            </div>
+        </div>
+
+        <!-- Fiş -->
+        <div id="fisKatman" class="katman gizli">
+            <div class="fis">
+                <div class="fis-ust">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <b>Ödeme başarılı</b>
+                </div>
+                <div class="kagit">
+                    <div class="k-magaza" id="fMagaza">24/7 MARKET</div>
+                    <div class="k-alt">Los Santos · San Andreas</div>
+                    <div class="k-cizgi"></div>
+                    <div class="k-bilgi"><span>Fiş no</span><span id="fNo"></span></div>
+                    <div class="k-bilgi"><span>Tarih</span><span id="fZaman"></span></div>
+                    <div class="k-cizgi"></div>
+                    <div id="fSatirlar"></div>
+                    <div class="k-cizgi"></div>
+                    <div class="k-bilgi"><span>KDV dahil</span><span id="fKdv"></span></div>
+                    <div class="k-bilgi k-toplam"><span>TOPLAM</span><span id="fToplam"></span></div>
+                    <div class="k-bilgi"><span>Ödeme</span><span id="fOdeme"></span></div>
+                    <div id="fIade" class="k-iade gizli"></div>
+                    <div class="k-cizgi"></div>
+                    <div class="k-tesekkur">Bizi tercih ettiğiniz için teşekkürler!</div>
+                    <svg id="fBarkod" class="k-barkod" viewBox="0 0 200 34" preserveAspectRatio="none"></svg>
+                </div>
+                <div class="fis-dugmeler">
+                    <button id="yeniAlisveris" class="ikincil"><i class="fa-solid fa-basket-shopping"></i> Alışverişe devam</button>
+                    <button id="fisKapat" class="birincil">Tamam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

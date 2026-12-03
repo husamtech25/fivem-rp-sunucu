@@ -9,6 +9,7 @@ return {
 		},
 	},
 
+	--[[ [Huso] General (market) ve Liquor (tekel) endmarket scriptine taşındı: kasada [E], sepet, nakit/kart, fiş.
 	General = {
 		name = 'Shop',
 		blip = {
@@ -67,6 +68,7 @@ return {
 			{ loc = vec3(1393.0, 3605.95, 35.11), length = 0.6, width = 0.6, heading = 200.0, minZ = 35.0, maxZ = 35.4, distance = 1.5 }
 		}
 	},
+	]]
 
 	YouTool = {
 		name = 'YouTool',

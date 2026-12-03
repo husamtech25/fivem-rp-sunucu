@@ -190,19 +190,19 @@ return {
     },
 
     ['id_card'] = {
-        label = 'Identification Card',
+        label = 'Kimlik Kartı', -- [Huso]
     },
 
     ['driver_license'] = {
-        label = 'Drivers License',
+        label = 'Sürücü Belgesi', -- [Huso]
     },
 
     ['weaponlicense'] = {
-        label = 'Weapon License',
+        label = 'Silah Ruhsatı', -- [Huso]
     },
 
     ['lawyerpass'] = {
-        label = 'Lawyer Pass',
+        label = 'Avukat Kartı', -- [Huso]
     },
 
     ['radio'] = {
@@ -669,6 +669,59 @@ return {
         client = {
             image = 'carkey.png',
             export = 'qbx_vehiclekeys.anahtarKullan',
+        },
+    },
+
+    -- [Huso] Sigara (endsigara scripti): paketi kullan → 20 sigara; sigarayı kullan (çakmak gerekir) → içer, stres düşer
+    ['sigara_paketi'] = {
+        label = 'Sigara paketi',
+        weight = 60,
+        stack = true,
+        close = true,
+        description = 'Redwood, 20 adet. Kullanınca paketi açarsın.',
+        client = {
+            image = 'cigarettes_redwood.png',
+            export = 'endsigara.paketAc',
+        },
+    },
+
+    ['sigara'] = {
+        label = 'Sigara',
+        weight = 3,
+        stack = true,
+        close = true,
+        consume = 1,
+        description = 'Yakmak için çakmak gerekir. Stresi azaltır.',
+        client = {
+            image = 'Cigarette.png',
+            export = 'endsigara.sigaraIc',
+        },
+    },
+
+    -- [Huso] Fiziksel banka kartı (endkart): bankadaki memurdan çıkarılır, 4 haneli şifre.
+    -- Metadata: kartNo, sahip. Şifre veritabanında (endkart_kartlar), eşyada değil.
+    ['banka_karti'] = {
+        label = 'Banka kartı',
+        weight = 5,
+        stack = false,
+        close = true,
+        description = 'Kartla ödemede şifre ister.',
+        client = {
+            image = 'bank_card.png',
+            export = 'endkart.kartBak',
+        },
+    },
+
+    -- [Huso] Cüzdan: kullanınca açılır; içine sadece kimlik / ehliyet / ruhsat / banka kartı (modules/items/containers.lua)
+    ['cuzdan'] = {
+        label = 'Cüzdan',
+        weight = 100,
+        stack = false,
+        close = false,
+        consume = 0,
+        description = 'Kimlik, ehliyet ve banka kartları için. Kart cüzdandayken de ödeme yapılır.',
+        client = {
+            image = 'cuzdan.png',
         },
     },
 }

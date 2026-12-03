@@ -12,6 +12,9 @@ Hazır Qbox scriptlerinin tamamı burada değil; onlar kendi GitHub depolarında
 | `qbox/huso/endnpc` | NPC yönetim paneli (Endcore mavi paleti) (`/npcpanel`, F7): NPC'ler, gruplar, grup ilişkileri, otomatik NPC savaşı, hazır ekip şablonları, devriye rotası, araçlı NPC'ler ve korunan bölgeler. Ayrıntı: klasördeki README |
 | `qbox/huso/polistablet` | Polis tableti (Endcore mavi paleti) (envanterde `polis_tablet` eşyası, MRPD cephaneliğinde): ihbarlar (üstlen / kapat / GPS), görevdeki ekip, önemli konumlar |
 | `qbox/huso/aracetkilesim` | Araç etkileşim paneli: araç dışında Sol Alt → "Araç etkileşimi" (kapılar, kaput, bagaj, bagaj deposu; kilitliyse açılmaz), araç içinde O (camlar, kapılar, torpido). Sağ tık basılıyken kamera döner, araç dışında yürünebilir |
+| `qbox/huso/endmarket` | Market ve tekel: kasada [E], kategoriler, arama, sepet, nakit / banka kartı (POS'ta şifre) ödeme, fiş. Fiyat, mesafe, ağırlık ve para kontrolü sunucuda (`config.lua`) |
+| `qbox/huso/endsigara` | Sigara paketi (20'lik) ve sigara: çakmakla yakma, elde tutma; E nefes çek, G ağza al / ele al, X at. Nefes başına stres düşer |
+| `qbox/huso/endkart` | Fiziksel banka kartı: bankadaki memurdan çıkarılır, 4 haneli şifre (veritabanında özet), 3 yanlışta bloke. Para kart sahibinin hesabından çekilir. Cüzdanın içindeki kartlar da kullanılır |
 | `qbox/degisiklikler` | Hazır Qbox scriptlerinde değiştirdiğimiz dosyalar (açıklamalar aşağıda) |
 | `qbox/cfg` | `ox.cfg`, `permissions.cfg` ve lisans anahtarı silinmiş `server.cfg.ornek` |
 | `qbox/sql/mrpd_kapilar.sql` | MRPD'nin 31 kapı kilidi (ox_doorlock tablosuna) |
@@ -58,6 +61,9 @@ NPC'ler `npcler.json` dosyasında saklanır; `/npcsil` en yakın NPC'yi siler.
 | `qbx_idcard/web/index.html`, `web/css/endcore.css` (yeni), `web/js/endcore-kart.js` (yeni), `web/js/config.js`, `web/js/main.js`, `lang/global.js`, `config/shared.lua`, `main/server.lua`, `main/client.lua`, `fxmanifest.lua` | Kimlik kartı "Los Santos City Government" tasarımı (540x340, kimlik kartı oranı), sürücü belgesi ayrı "Driver's License" düzeni (kategori tablosu, LS Driving Permit). Meslek ve Türkçe cinsiyet sunucudan gelir; foto yoksa / eskiyse (`fotoHd2`) yeniden çekilip kart hemen açılır; ESC ile kapanır | Kullanıcının verdiği kart tasarımları |
 | `MugShotBase64/client.lua`, `html/js/script.js` | Yeni export `GetMugShotHD`: kamera yarım saniye yüze döner, screencapture ile oyun görüntüsünden 336x426 JPEG yüz fotoğrafı (olmazsa eski 64x64 headshot) | Kimlik fotoğrafı bulanıktı |
 | `scully_emotemenu/client/eui.lua`, `qbx_adminmenu/client/aaa_arayuz.lua`, `qbx_idcard/main/client.lua` + `aracetkilesim` | Menü ESC ile kapanınca 0,6 sn ESC / harita tuşu engellenir | Aynı ESC basışı haritayı açıyordu |
+| `ox_inventory/data/shops.lua` | General (market) ve Liquor (tekel) yorum satırına alındı | `endmarket` scriptine taşındı |
+| `ox_inventory/data/items.lua` | `sigara_paketi`, `sigara`, `banka_karti`, `cuzdan` eşyaları; kimlik / ehliyet / ruhsat / avukat kartı adları Türkçe | Yeni scriptler |
+| `ox_inventory/modules/items/containers.lua`, `web/images/cuzdan.png` (yeni) | Cüzdan kabı: 6 slot, sadece kimlik, ehliyet, ruhsat, avukat kartı ve banka kartı girer | Kimlik ve kartlar için cüzdan |
 | `ox_lib/.../textui.lua` | `[E]` yazıları büyütüldü | Varsayılan yazı çok küçüktü |
 | `ox_doorlock/config.lua` | `DrawTextUI = true` | Kapıda "[E] Kilidi aç" yazısı çıksın |
 | `ox_inventory/data/shops.lua` | `Eczane` dükkanı eklendi; polis cephaneliğine `polis_tablet` | `eczane` NPC'si için, konumsuz; polis tableti |
@@ -96,6 +102,7 @@ Bu dosyaları kurmak için Qbox'taki aynı yoldaki dosyanın yerine kopyala. Qbo
 | O | Araç içi menü (cam, kapı, torpido) |
 | U | Yere yığılma (emote menüsü, aç / kapa) |
 | Sağ tık (basılı) | Emote / admin / araç menüsü açıkken kamera |
+| E / G / X (sigara elindeyken) | Nefes çek / ağza al - ele al / at |
 
 ## İlk sunucu scriptleri (öğrenme)
 
