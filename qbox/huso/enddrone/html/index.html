@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>enddrone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ekran">
+    <div id="parazit"></div>
+    <div class="kose sol-ust"></div><div class="kose sag-ust"></div>
+    <div class="kose sol-alt"></div><div class="kose sag-alt"></div>
+
+    <div class="ust-sol cam">
+        <div class="kayit"><span class="nokta"></span>CANLI</div>
+        <div id="etiket">Drone</div>
+        <div id="mod" class="rozet">NORMAL</div>
+    </div>
+
+    <div class="ust-sag cam">
+        <div id="pil-kutu">
+            <div class="baslik">PİL</div>
+            <div id="pil">%100</div>
+            <div class="pil-cubuk"><div id="pil-dolu"></div></div>
+        </div>
+        <div class="ayrac"></div>
+        <div>
+            <div class="baslik">SİNYAL</div>
+            <div id="sinyal">
+                <span class="cubuk"></span><span class="cubuk"></span><span class="cubuk"></span>
+                <span class="cubuk"></span><span class="cubuk"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="nisangah"><span></span></div>
+
+    <div class="alt-orta cam">
+        <div class="deger"><div class="baslik">YÜKSEKLİK</div><div id="yukseklik">0 m</div></div>
+        <div class="deger"><div class="baslik">UZAKLIK</div><div id="mesafe">0 / 0 m</div></div>
+        <div class="deger"><div class="baslik">HIZ</div><div id="hiz">0 km/sa</div></div>
+        <div class="deger"><div class="baslik">ZOOM</div><div id="zoom">1.0x</div></div>
+        <div class="deger" id="isik-kutu"><div class="baslik">IŞIK</div><div id="isik">KAPALI</div></div>
+    </div>
+
+    <div class="ipuclari">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Hareket</span>
+        <span><kbd>Space</kbd><kbd>Ctrl</kbd> Yukarı / Aşağı</span>
+        <span><kbd>Fare</kbd> Bakış</span>
+        <span><kbd>Tekerlek</kbd> Zoom</span>
+        <span><kbd>E</kbd> Kamera modu</span>
+        <span id="ipucu-isik"><kbd>L</kbd> Işık</span>
+        <span><kbd>Backspace</kbd> Çıkış</span>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
