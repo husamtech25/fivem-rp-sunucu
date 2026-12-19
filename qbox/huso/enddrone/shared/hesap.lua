@@ -77,6 +77,18 @@ function Hesap.EnDusukPil(slotlar)
     return enSlot
 end
 
+--- Drone zeminden belirgin yuksekte mi (yerde duran drone'a inis bekcisi dokunmasin).
+function Hesap.InisGerekli(z, zeminZ)
+    return z - zeminZ > 0.3
+end
+
+--- Inis: z'yi zemine dogru hiz*dt kadar indirir, zeminin altina gecmez. Doner: yeniZ, bitti
+function Hesap.InisAdimi(z, zeminZ, dt, hiz)
+    local yeni = z - hiz * dt
+    if yeni <= zeminZ then return zeminZ, true end
+    return yeni, false
+end
+
 local TURLER = { mikro = true, devriye = true, agir = true }
 
 --- data.json kaydinin bicimi dogru mu (bozuk kayit sunucuyu cokertmesin).

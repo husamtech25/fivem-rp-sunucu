@@ -94,30 +94,48 @@ local function pervaneSok(ent)
     takilanlar[ent] = nil
 end
 
+--- Drone'un altindaki zeminin Z'si: 1 m ustten asagi isin, drone'un kendisi yok sayilir. Bulunamazsa nil.
+--- (GetEntityHeightAboveGround bu objede zemini kacirip deniz seviyesine gore olcuyordu.)
+local function zeminZBul(ent)
+    local c = GetEntityCoords(ent)
+    local sh = StartShapeTestLosProbe(c.x, c.y, c.z + 1.0, c.x, c.y, c.z - 500.0, 1 | 16, ent, 7)
+    local durum, carpti, nokta = 1, 0, nil
+    while durum == 1 do
+        Wait(0)
+        durum, carpti, nokta = GetShapeTestResult(sh)
+    end
+    if carpti ~= 1 then return nil end
+    return nokta.z
+end
+
 --- Ucmayan ama havada kalan drone'u (pilot cikti, pil bitti, baglanti koptu) entity sahibi indirir.
+--- Yerde duran drone'a dokunmaz; konumu adim adim zemine indirir, zeminin altina gecmez.
 local function inisBekcisi(ent)
     local st = Entity(ent).state
     if st.ucuyor then indirildi[ent] = nil return end
     if indirildi[ent] or NetworkGetEntityOwner(ent) ~= PlayerId() then return end
     indirildi[ent] = true
     CreateThread(function()
-        FreezeEntityPosition(ent, false)
-        local bitis = GetGameTimer() + 120000
-        while DoesEntityExist(ent) and not Entity(ent).state.ucuyor
-            and GetEntityHeightAboveGround(ent) > 0.15 and GetGameTimer() < bitis do
-            SetEntityVelocity(ent, 0.0, 0.0, -4.0)
-            Wait(0)
-        end
-        if not DoesEntityExist(ent) or Entity(ent).state.ucuyor then
-            indirildi[ent] = nil
+        local zemin = zeminZBul(ent)
+        if not zemin or not DoesEntityExist(ent) then
+            indirildi[ent] = nil -- zemin henuz yuklenmedi; sonraki taramada yeniden dene
             return
         end
-        SetEntityVelocity(ent, 0.0, 0.0, 0.0)
-        PlaceObjectOnGroundProperly(ent)
-        FreezeEntityPosition(ent, true)
         local c = GetEntityCoords(ent)
+        if not Hesap.InisGerekli(c.z, zemin) then return end -- zaten yerde
+        FreezeEntityPosition(ent, true)
+        local z, bitti = c.z, false
+        while not bitti do
+            if not DoesEntityExist(ent) or Entity(ent).state.ucuyor then
+                indirildi[ent] = nil
+                return
+            end
+            z, bitti = Hesap.InisAdimi(z, zemin, GetFrameTime(), 4.0)
+            SetEntityCoordsNoOffset(ent, c.x, c.y, z, false, false, false)
+            Wait(0)
+        end
         TriggerServerEvent('enddrone:indi', NetworkGetNetworkIdFromEntity(ent),
-            { x = c.x, y = c.y, z = c.z, h = GetEntityHeading(ent) })
+            { x = c.x, y = c.y, z = z, h = GetEntityHeading(ent) })
     end)
 end
 
