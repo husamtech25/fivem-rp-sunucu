@@ -69,6 +69,14 @@ end
 Config.KumandaEsya = 'drone_kumanda'
 Config.BataryaEsya = 'drone_batarya'
 
+-- Pilotun kumandayi tutusu (iki elle onde, tablet pozu). Oyunda ekran goruntusuyle ince ayar buradan.
+Config.KumandaTutus = {
+    kemik = 60309,                     -- SKEL_L_Hand
+    ofset = vec3(0.03, 0.002, 0.0),
+    donus = vec3(10.0, 160.0, 0.0),
+    anim = { dict = 'amb@code_human_in_bus_passenger_idles@female@tablet@base', clip = 'base' },
+}
+
 Config.BaglanmaMesafesi = 10.0  -- kumandayla baglanmak icin drone'a en fazla uzaklik
 Config.ToplamaMesafesi = 3.0
 Config.PolisIsleri = { police = true }  -- gorevdeyken baskasinin drone'una el koyabilir

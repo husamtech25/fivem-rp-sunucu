@@ -89,6 +89,14 @@ function Hesap.InisAdimi(z, zeminZ, dt, hiz)
     return yeni, false
 end
 
+--- Ucarken zemin korumasi. z: drone tabani (model tabani Z=0), zeminZ: altindaki zemin.
+--- Doner: duzeltilmis dikey hiz, gerekirse drone'un tasinacagi z (zeminin altina dusmusse) ya da nil.
+function Hesap.ZeminKoru(z, zeminZ, vz)
+    if z < zeminZ then return math.max(0, vz), zeminZ end
+    if z <= zeminZ + 0.1 and vz < 0 then return 0, nil end
+    return vz, nil
+end
+
 local TURLER = { mikro = true, devriye = true, agir = true }
 
 --- data.json kaydinin bicimi dogru mu (bozuk kayit sunucuyu cokertmesin).

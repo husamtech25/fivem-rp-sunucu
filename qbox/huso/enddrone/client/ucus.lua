@@ -5,10 +5,11 @@ local ucus = nil -- aktif ucus durumu (tablo) ya da nil
 local TUS = {
     ileri = 32, geri = 33, sol = 34, sag = 35, yukari = 22, asagi = 36,
     fareX = 1, fareY = 2, zoomArti = 241, zoomEksi = 242, mod = 38, isik = 182, cikis = 177,
+    gorus = 0, -- V: karakter gozu <-> drone kamerasi
 }
 local KONUSMA = 249 -- telsiz/sesli sohbet tusu acik kalsin
-local KUMANDA_ANIM = { dict = 'amb@world_human_seat_wall_tablet@female@base', clip = 'base' }
-local KUMANDA_KEMIK = 28422 -- PH_R_Hand
+local SOHBET = 245
+local KUMANDA_ANIM = Config.KumandaTutus.anim
 
 local function bildir(metin, tur)
     lib.notify({ title = 'Drone', description = metin, type = tur or 'inform' })
@@ -21,6 +22,12 @@ local function modUygula(mod)
     SetSeethrough(mod == 'termal')
 end
 
+local function kumandaTak(prop, o, d)
+    local ped = PlayerPedId()
+    AttachEntityToEntity(prop, ped, GetPedBoneIndex(ped, Config.KumandaTutus.kemik), o.x, o.y, o.z, d.x, d.y, d.z,
+        true, true, false, true, 1, true)
+end
+
 local function kumandaAl(tur)
     local ped = PlayerPedId()
     local model = joaat(Config.Turler[tur].kumandaModel)
@@ -29,8 +36,7 @@ local function kumandaAl(tur)
         local c = GetEntityCoords(ped)
         prop = CreateObjectNoOffset(model, c.x, c.y, c.z, true, true, false)
         SetEntityCollision(prop, false, false)
-        AttachEntityToEntity(prop, ped, GetPedBoneIndex(ped, KUMANDA_KEMIK), 0.0, 0.0, 0.03, 0.0, 0.0, 0.0,
-            true, true, false, true, 1, true)
+        kumandaTak(prop, Config.KumandaTutus.ofset, Config.KumandaTutus.donus)
         SetModelAsNoLongerNeeded(model)
     end
     lib.requestAnimDict(KUMANDA_ANIM.dict, 5000)
@@ -68,6 +74,19 @@ local function ucusuBitir(neden)
     if neden and NEDEN_MESAJ[neden] then bildir(NEDEN_MESAJ[neden], neden == 'cikis' and 'inform' or 'error') end
 end
 
+--- Drone'un altindaki zemini bekletmeden olcer (her karede bir isin; sonuc gelince u.zeminZ guncellenir).
+--- GetEntityHeightAboveGround bu objede zemini kacirip deniz seviyesine gore olctugu icin kullanilmaz.
+local function zeminGuncelle(u)
+    if u.isin then
+        local durum, carpti, nokta = GetShapeTestResult(u.isin)
+        if durum == 1 then return end
+        u.isin = nil
+        if carpti == 1 then u.zeminZ = nokta.z end
+    end
+    local c = GetEntityCoords(u.drone)
+    u.isin = StartShapeTestLosProbe(c.x, c.y, c.z + 0.5, c.x, c.y, c.z - 500.0, 1 | 16, u.drone, 7)
+end
+
 local function kontrolAl(ent)
     local bitis = GetGameTimer() + 2000
     NetworkRequestControlOfEntity(ent)
@@ -76,6 +95,23 @@ local function kontrolAl(ent)
         Wait(0)
     end
     return NetworkHasControlOfEntity(ent)
+end
+
+--- V: karakter gozu (oyun kamerasi) ile drone kamerasi arasinda gecis. Drone ucmaya devam eder (havada bekler).
+local function gorusDegistir(u, karakter)
+    u.karakter = karakter
+    if karakter then
+        RenderScriptCams(false, true, 300, true, true)
+        ClearFocus()
+        modUygula('normal')
+        ClearTimecycleModifier()
+        u.parazit = false
+        SendNUIMessage({ action = 'kapat' })
+    else
+        RenderScriptCams(true, true, 300, true, true)
+        modUygula(u.mod)
+        SendNUIMessage(u.acMesaj)
+    end
 end
 
 local function ucusDongusu()
@@ -89,41 +125,56 @@ local function ucusDongusu()
         DisableAllControlActions(0)
         EnableControlAction(0, KONUSMA, true)
 
-        -- Kamera: fare ile yon ve egim, tekerlek ile yakinlastirma
-        u.yaw = (u.yaw - GetDisabledControlNormal(0, TUS.fareX) * 8.0) % 360.0
-        u.egim = math.max(-89.0, math.min(30.0, u.egim - GetDisabledControlNormal(0, TUS.fareY) * 8.0))
-        if IsDisabledControlJustPressed(0, TUS.zoomArti) then u.zoom = math.min(t.zoom, u.zoom * 1.2) end
-        if IsDisabledControlJustPressed(0, TUS.zoomEksi) then u.zoom = math.max(1.0, u.zoom / 1.2) end
-        if IsDisabledControlJustPressed(0, TUS.mod) then
-            u.mod = Hesap.SonrakiMod(u.modlar, u.mod)
-            modUygula(u.mod)
-        end
-        if t.yetenek.isik and IsDisabledControlJustPressed(0, TUS.isik) then u.isik = not u.isik end
+        if IsDisabledControlJustPressed(0, TUS.gorus) then gorusDegistir(u, not u.karakter) end
         if IsDisabledControlJustPressed(0, TUS.cikis) then return ucusuBitir('cikis') end
 
-        -- Hareket
-        local girdi = {
-            ileri = (IsDisabledControlPressed(0, TUS.ileri) and 1 or 0) - (IsDisabledControlPressed(0, TUS.geri) and 1 or 0),
-            sag = (IsDisabledControlPressed(0, TUS.sag) and 1 or 0) - (IsDisabledControlPressed(0, TUS.sol) and 1 or 0),
-            yukari = (IsDisabledControlPressed(0, TUS.yukari) and 1 or 0) - (IsDisabledControlPressed(0, TUS.asagi) and 1 or 0),
-        }
+        local girdi = { ileri = 0, sag = 0, yukari = 0 }
+        if u.karakter then
+            -- Karakter gozu: etrafa bakilabilir, sohbet acilabilir; drone yerinde havada bekler.
+            EnableControlAction(0, TUS.fareX, true)
+            EnableControlAction(0, TUS.fareY, true)
+            EnableControlAction(0, SOHBET, true)
+        else
+            -- Kamera: fare ile yon ve egim, tekerlek ile yakinlastirma
+            u.yaw = (u.yaw - GetDisabledControlNormal(0, TUS.fareX) * 8.0) % 360.0
+            u.egim = math.max(-89.0, math.min(30.0, u.egim - GetDisabledControlNormal(0, TUS.fareY) * 8.0))
+            if IsDisabledControlJustPressed(0, TUS.zoomArti) then u.zoom = math.min(t.zoom, u.zoom * 1.2) end
+            if IsDisabledControlJustPressed(0, TUS.zoomEksi) then u.zoom = math.max(1.0, u.zoom / 1.2) end
+            if IsDisabledControlJustPressed(0, TUS.mod) then
+                u.mod = Hesap.SonrakiMod(u.modlar, u.mod)
+                modUygula(u.mod)
+            end
+            if t.yetenek.isik and IsDisabledControlJustPressed(0, TUS.isik) then u.isik = not u.isik end
+            girdi = {
+                ileri = (IsDisabledControlPressed(0, TUS.ileri) and 1 or 0) - (IsDisabledControlPressed(0, TUS.geri) and 1 or 0),
+                sag = (IsDisabledControlPressed(0, TUS.sag) and 1 or 0) - (IsDisabledControlPressed(0, TUS.sol) and 1 or 0),
+                yukari = (IsDisabledControlPressed(0, TUS.yukari) and 1 or 0) - (IsDisabledControlPressed(0, TUS.asagi) and 1 or 0),
+            }
+        end
         local hedef = Hesap.Hiz(girdi, u.yaw, t.hiz)
-        local yukseklik = GetEntityHeightAboveGround(u.drone)
+        zeminGuncelle(u)
+        local oc = GetEntityCoords(u.drone)
+        local yukseklik = u.zeminZ and math.max(0.0, oc.z - u.zeminZ) or 0.0
         hedef.z = Hesap.DikeySinirla(hedef.z, yukseklik, t.azamiYukseklik)
         local k = math.min(1.0, dt * 3.0)
         u.hiz.x, u.hiz.y, u.hiz.z = lerp(u.hiz.x, hedef.x, k), lerp(u.hiz.y, hedef.y, k), lerp(u.hiz.z, hedef.z, k)
+        if u.zeminZ then
+            local vz, duzeltZ = Hesap.ZeminKoru(oc.z, u.zeminZ, u.hiz.z)
+            u.hiz.z = vz
+            if duzeltZ then SetEntityCoordsNoOffset(u.drone, oc.x, oc.y, duzeltZ, false, false, false) end
+        end
         SetEntityRotation(u.drone, 0.0, 0.0, u.yaw, 2, true)
         SetEntityVelocity(u.drone, u.hiz.x, u.hiz.y, u.hiz.z)
         SetCamRot(u.kamera, u.egim, 0.0, u.yaw, 2)
         SetCamFov(u.kamera, 60.0 / u.zoom)
-        SetFocusEntity(u.drone)
+        if not u.karakter then SetFocusEntity(u.drone) end
 
         -- Pil, sinyal
         u.pil = Hesap.PilAzalt(u.pil, dt, t.pilDakika)
         local dc = GetEntityCoords(u.drone)
         local mesafe = #(dc - GetEntityCoords(ped))
         local sinyal = Hesap.Sinyal(mesafe, t.menzil)
-        if sinyal < 0.3 then
+        if sinyal < 0.3 and not u.karakter then
             SetTimecycleModifier('CAMERA_secuirity_FUZZ')
             SetTimecycleModifierStrength(1.0 - sinyal / 0.3)
             u.parazit = true
@@ -196,7 +247,8 @@ local function ucusuBaslat(netId, tur, pil)
         prop = kumandaAl(tur), yaw = GetEntityHeading(drone), egim = -10.0, zoom = 1.0,
         modlar = Hesap.Modlar(t.yetenek), mod = 'normal', isik = false, hiz = { x = 0.0, y = 0.0, z = 0.0 },
     }
-    SendNUIMessage({ action = 'ac', etiket = t.etiket, modlar = ucus.modlar, isikVar = t.yetenek.isik == true, zoomAzami = t.zoom })
+    ucus.acMesaj = { action = 'ac', etiket = t.etiket, modlar = ucus.modlar, isikVar = t.yetenek.isik == true, zoomAzami = t.zoom }
+    SendNUIMessage(ucus.acMesaj)
     CreateThread(ucusDongusu)
 end
 
@@ -211,6 +263,23 @@ exports('bataryaKullan', function()
     local ok, mesaj = lib.callback.await('enddrone:bataryaTak', false)
     bildir(mesaj or (ok and 'Pil doldu' or 'Batarya takılamadı'), ok and 'success' or 'error')
 end)
+
+-- Kumanda tutusu ince ayari (F8): dronetutus ofX ofY ofZ donX donY donZ
+-- Ucarken eldeki kumandayi yeniden takar; bulunan degerler config.lua -> Config.KumandaTutus'a yazilir.
+RegisterCommand('dronetutus', function(_, a)
+    if not ucus or not ucus.prop or not DoesEntityExist(ucus.prop) then
+        return print('[enddrone] Once kumandayla drone\'a baglan.')
+    end
+    local s = {}
+    for i = 1, 6 do s[i] = tonumber(a[i]) end
+    local o, d = Config.KumandaTutus.ofset, Config.KumandaTutus.donus
+    local yeniO = vec3(s[1] or o.x, s[2] or o.y, s[3] or o.z)
+    local yeniD = vec3(s[4] or d.x, s[5] or d.y, s[6] or d.z)
+    kumandaTak(ucus.prop, yeniO, yeniD)
+    Config.KumandaTutus.ofset, Config.KumandaTutus.donus = yeniO, yeniD
+    print(('[enddrone] ofset = vec3(%.3f, %.3f, %.3f), donus = vec3(%.1f, %.1f, %.1f)'):format(
+        yeniO.x, yeniO.y, yeniO.z, yeniD.x, yeniD.y, yeniD.z))
+end, false)
 
 AddEventHandler('onResourceStop', function(ad)
     if ad == GetCurrentResourceName() and ucus then ucusuBitir() end

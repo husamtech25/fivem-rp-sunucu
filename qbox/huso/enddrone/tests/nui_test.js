@@ -29,6 +29,8 @@ const path = require('path');
     kontrol(await ekran.isVisible(), 'ac sonrasi ekran gorunur olmali');
     kontrol((await metin('#etiket')) === 'Ağır Taktik Drone', '#etiket');
     kontrol(await (await sayfa.$('#ipucu-isik')).isVisible(), 'isikVar iken L ipucu gorunur');
+    const vIpucu = await sayfa.$('#ipucu-gorus');
+    kontrol(vIpucu && (await vIpucu.isVisible()), 'V Karakter ipucu gorunur');
 
     await yolla({ action: 'guncelle', pil: 15.4, yukseklik: 42.3, mesafe: 120, menzil: 850, sinyal: 0.2,
                   hiz: 10, mod: 'termal', zoom: 4, isik: true });

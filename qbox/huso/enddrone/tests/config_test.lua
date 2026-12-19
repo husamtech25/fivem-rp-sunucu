@@ -52,4 +52,10 @@ test('genel ayarlar', function()
     assert(Config.KumandaEsya == 'drone_kumanda' and Config.BataryaEsya == 'drone_batarya')
 end)
 
+test('kumanda tutusu ayari', function()
+    local k = Config.KumandaTutus
+    assert(k and type(k.kemik) == 'number' and k.ofset and k.donus, 'KumandaTutus eksik')
+    assert(k.anim and type(k.anim.dict) == 'string' and type(k.anim.clip) == 'string', 'KumandaTutus.anim eksik')
+end)
+
 print(('TAMAM %d test'):format(sayac))
