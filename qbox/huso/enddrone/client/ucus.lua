@@ -264,21 +264,22 @@ exports('bataryaKullan', function()
     bildir(mesaj or (ok and 'Pil doldu' or 'Batarya takılamadı'), ok and 'success' or 'error')
 end)
 
--- Kumanda tutusu ince ayari (F8): dronetutus ofX ofY ofZ donX donY donZ
+-- Kumanda tutusu ince ayari (F8): dronetutus ofX ofY ofZ donX donY donZ [kemik]
 -- Ucarken eldeki kumandayi yeniden takar; bulunan degerler config.lua -> Config.KumandaTutus'a yazilir.
 RegisterCommand('dronetutus', function(_, a)
     if not ucus or not ucus.prop or not DoesEntityExist(ucus.prop) then
         return print('[enddrone] Once kumandayla drone\'a baglan.')
     end
     local s = {}
-    for i = 1, 6 do s[i] = tonumber(a[i]) end
+    for i = 1, 7 do s[i] = tonumber(a[i]) end
+    if s[7] then Config.KumandaTutus.kemik = math.floor(s[7]) end
     local o, d = Config.KumandaTutus.ofset, Config.KumandaTutus.donus
     local yeniO = vec3(s[1] or o.x, s[2] or o.y, s[3] or o.z)
     local yeniD = vec3(s[4] or d.x, s[5] or d.y, s[6] or d.z)
     kumandaTak(ucus.prop, yeniO, yeniD)
     Config.KumandaTutus.ofset, Config.KumandaTutus.donus = yeniO, yeniD
-    print(('[enddrone] ofset = vec3(%.3f, %.3f, %.3f), donus = vec3(%.1f, %.1f, %.1f)'):format(
-        yeniO.x, yeniO.y, yeniO.z, yeniD.x, yeniD.y, yeniD.z))
+    print(('[enddrone] kemik = %d, ofset = vec3(%.3f, %.3f, %.3f), donus = vec3(%.1f, %.1f, %.1f)'):format(
+        Config.KumandaTutus.kemik, yeniO.x, yeniO.y, yeniO.z, yeniD.x, yeniD.y, yeniD.z))
 end, false)
 
 AddEventHandler('onResourceStop', function(ad)

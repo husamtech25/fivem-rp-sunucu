@@ -70,10 +70,12 @@ Config.KumandaEsya = 'drone_kumanda'
 Config.BataryaEsya = 'drone_batarya'
 
 -- Pilotun kumandayi tutusu (iki elle onde, tablet pozu). Oyunda ekran goruntusuyle ince ayar buradan.
+-- Kemik 0 = govde merkezi (eksenleri karakterle ayni: X sag, Y ileri, Z yukari). El kemigine takinca
+-- kumanda bilege dik takiliyordu; animasyonda eller sabit oldugu icin govdeye takmak iki elin arasina oturtur.
 Config.KumandaTutus = {
-    kemik = 60309,                     -- SKEL_L_Hand
-    ofset = vec3(0.03, 0.002, 0.0),
-    donus = vec3(10.0, 160.0, 0.0),
+    kemik = 0,
+    ofset = vec3(0.0, 0.28, 0.10),     -- 28 cm onde, 10 cm yukarida
+    donus = vec3(30.0, 0.0, 0.0),      -- ust yuzu (ekran) yuze dogru 30 derece egik
     anim = { dict = 'amb@code_human_in_bus_passenger_idles@female@tablet@base', clip = 'base' },
 }
 
