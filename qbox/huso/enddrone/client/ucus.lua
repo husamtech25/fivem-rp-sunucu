@@ -12,6 +12,12 @@ local SOHBET = 245
 local YURUME = { 30, 31, 32, 33, 34, 35, 21 } -- karakter gozunde yuruyebilsin (yon tuslari + Shift kosma)
 local KUMANDA_ANIM = Config.KumandaTutus.anim
 
+--- scully_emotemenu'nun durus tusu (sol Ctrl) ucarken karakteri egmesin: scully'nin kendi kisitlamasi.
+local function emoteKisitla(acik)
+    if GetResourceState('scully_emotemenu') ~= 'started' then return end
+    pcall(function() exports.scully_emotemenu:setLimitation(acik) end)
+end
+
 local function bildir(metin, tur)
     lib.notify({ title = 'Drone', description = metin, type = tur or 'inform' })
 end
@@ -59,6 +65,7 @@ local function ucusuBitir(neden)
     if not u then return end
     ucus = nil
     local ped = PlayerPedId()
+    emoteKisitla(false)
     RenderScriptCams(false, true, 400, true, true)
     if u.kamera then DestroyCam(u.kamera, false) end
     ClearFocus()
@@ -202,8 +209,12 @@ local function ucusDongusu()
         else
             kontrolsuzDan = nil
         end
-        if not IsEntityPlayingAnim(ped, KUMANDA_ANIM.dict, KUMANDA_ANIM.clip, 3) then
-            TaskPlayAnim(ped, KUMANDA_ANIM.dict, KUMANDA_ANIM.clip, 3.0, 3.0, -1, 49, 0.0, false, false, false)
+        -- Animasyon saniyede bir kontrol edilir (her karede yeniden baslatmak yurumeyi engelleyebilir)
+        if GetGameTimer() >= (u.animKontrol or 0) then
+            u.animKontrol = GetGameTimer() + 1000
+            if not IsEntityPlayingAnim(ped, KUMANDA_ANIM.dict, KUMANDA_ANIM.clip, 3) then
+                TaskPlayAnim(ped, KUMANDA_ANIM.dict, KUMANDA_ANIM.clip, 3.0, 3.0, -1, 49, 0.0, false, false, false)
+            end
         end
 
         local simdi = GetGameTimer()
@@ -249,7 +260,7 @@ local function ucusuBaslat(netId, tur, pil)
 
     ucus = {
         netId = netId, drone = drone, tur = tur, pil = pil, kamera = kamera, ses = ses,
-        prop = kumandaAl(tur), yaw = GetEntityHeading(drone), egim = -10.0, zoom = 1.0,
+        prop = kumandaAl(tur), yaw = GetEntityHeading(drone), egim = -10.0, zoom = 1.0, kisitli = emoteKisitla(true),
         modlar = Hesap.Modlar(t.yetenek), mod = 'normal', isik = false, hiz = { x = 0.0, y = 0.0, z = 0.0 },
     }
     ucus.acMesaj = { action = 'ac', etiket = t.etiket, modlar = ucus.modlar, isikVar = t.yetenek.isik == true, zoomAzami = t.zoom }
