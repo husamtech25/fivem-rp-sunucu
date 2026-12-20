@@ -74,11 +74,11 @@ Config.BataryaEsya = 'drone_batarya'
 -- kumanda bilege dik takiliyordu; animasyonda eller sabit oldugu icin govdeye takmak iki elin arasina oturtur.
 Config.KumandaTutus = {
     kemik = 0,
-    ofset = vec3(0.0, 0.26, 0.30),     -- 26 cm onde, 30 cm yukarida
-    donus = vec3(45.0, 0.0, 0.0),      -- ust yuzu (ekran) yuze dogru 45 derece egik
-    -- Ayakta, iki elle onde telefon tutma (erkek). Eski 'otobus yolcusu kadin tablet' animasyonu
-    -- oturma pozu oldugu icin ayakta karakteri yamuk gosteriyordu.
-    anim = { dict = 'amb@world_human_stand_mobile@male@text@base', clip = 'base' },
+    ofset = vec3(0.0, 0.33, 0.36),     -- 33 cm onde, 36 cm yukarida (oyunda dronetutus ile bulundu)
+    donus = vec3(40.0, 0.0, 0.0),      -- ust yuzu (ekran) yuze dogru 40 derece egik
+    -- Tablet pozu: eller gogus onunde, kumanda ikisinin arasinda. (Karakterin yamuk durmasi animasyondan
+    -- degil, Ctrl ile acilan gizlilik modundandi; ucus kodu artik onu engelliyor.)
+    anim = { dict = 'amb@code_human_in_bus_passenger_idles@female@tablet@base', clip = 'base' },
 }
 
 Config.BaglanmaMesafesi = 10.0  -- kumandayla baglanmak icin drone'a en fazla uzaklik
