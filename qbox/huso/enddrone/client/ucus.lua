@@ -24,6 +24,7 @@ end
 
 local function kumandaTak(prop, o, d)
     local ped = PlayerPedId()
+    if IsEntityAttached(prop) then DetachEntity(prop, false, false) end -- yeniden takarken eski baglanti kalmasin
     AttachEntityToEntity(prop, ped, GetPedBoneIndex(ped, Config.KumandaTutus.kemik), o.x, o.y, o.z, d.x, d.y, d.z,
         true, true, false, true, 1, true)
 end
