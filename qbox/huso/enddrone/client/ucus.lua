@@ -9,6 +9,7 @@ local TUS = {
 }
 local KONUSMA = 249 -- telsiz/sesli sohbet tusu acik kalsin
 local SOHBET = 245
+local YURUME = { 30, 31, 32, 33, 34, 35, 21 } -- karakter gozunde yuruyebilsin (yon tuslari + Shift kosma)
 local KUMANDA_ANIM = Config.KumandaTutus.anim
 
 local function bildir(metin, tur)
@@ -125,16 +126,19 @@ local function ucusDongusu()
         local dt = GetFrameTime()
         DisableAllControlActions(0)
         EnableControlAction(0, KONUSMA, true)
+        -- Ctrl gizlilik (egilerek yurume) moduna sokmasin; karakteri yamuk gosteriyordu
+        if GetPedStealthMovement(ped) then SetPedStealthMovement(ped, false, 'DEFAULT_ACTION') end
 
         if IsDisabledControlJustPressed(0, TUS.gorus) then gorusDegistir(u, not u.karakter) end
         if IsDisabledControlJustPressed(0, TUS.cikis) then return ucusuBitir('cikis') end
 
         local girdi = { ileri = 0, sag = 0, yukari = 0 }
         if u.karakter then
-            -- Karakter gozu: etrafa bakilabilir, sohbet acilabilir; drone yerinde havada bekler.
+            -- Karakter gozu: yurunebilir, etrafa bakilabilir, sohbet acilabilir; drone yerinde havada bekler.
             EnableControlAction(0, TUS.fareX, true)
             EnableControlAction(0, TUS.fareY, true)
             EnableControlAction(0, SOHBET, true)
+            for _, c in ipairs(YURUME) do EnableControlAction(0, c, true) end
         else
             -- Kamera: fare ile yon ve egim, tekerlek ile yakinlastirma
             u.yaw = (u.yaw - GetDisabledControlNormal(0, TUS.fareX) * 8.0) % 360.0
