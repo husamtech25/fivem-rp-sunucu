@@ -29,7 +29,7 @@ function guncelle(v) {
     const dolu = Math.ceil(sinyal * 5 - 1e-9);
     document.querySelectorAll('#sinyal .cubuk').forEach((c, i) => c.classList.toggle('dolu', i < dolu));
     $('sinyal').classList.toggle('zayif', sinyal < 0.3);
-    $('parazit').classList.toggle('gorunur', sinyal < 0.3);
+    $('parazit').classList.toggle('gorunur', sinyal < 0.6);
 }
 
 window.addEventListener('message', (e) => {

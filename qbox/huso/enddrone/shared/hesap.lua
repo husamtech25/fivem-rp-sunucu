@@ -97,6 +97,20 @@ function Hesap.ZeminKoru(z, zeminZ, vz)
     return vz, nil
 end
 
+--- Serbest dusus adimi (baglanti koptu / pil bitti). Doner: yeniZ, yeniVz, bitti (zemine carpti)
+function Hesap.DususAdimi(z, vz, zeminZ, dt)
+    local yeniVz = math.max(-30.0, vz - 9.81 * dt)
+    local yeniZ = z + yeniVz * dt
+    if yeniZ <= zeminZ then return zeminZ, 0, true end
+    return yeniZ, yeniVz, false
+end
+
+--- Goruntu parazit gucu 0..1: sinyal %60'in ustunde yok, sifira indikce artar.
+function Hesap.Parazit(sinyal)
+    if sinyal >= 0.6 then return 0 end
+    return math.min(1, (0.6 - sinyal) / 0.6)
+end
+
 local TURLER = { mikro = true, devriye = true, agir = true }
 
 --- data.json kaydinin bicimi dogru mu (bozuk kayit sunucuyu cokertmesin).

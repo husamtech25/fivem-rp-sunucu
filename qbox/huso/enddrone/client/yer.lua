@@ -6,6 +6,7 @@ for tur, t in pairs(Config.Turler) do
     DRONE_MODELLER[#DRONE_MODELLER + 1] = t.model
 end
 
+DroneDusuyor = DroneDusuyor or {} -- drone entity -> true: serbest dususte (client/ucus.lua), bekci karismasin
 local takilanlar = {} -- drone entity -> { tur, pervaneler = { {obj, ofset, yon, aci} } }
 local indirildi = {}  -- drone entity -> true (inis bekcisi bu drone'u bir kez indirdi)
 
@@ -113,6 +114,7 @@ end
 local function inisBekcisi(ent)
     local st = Entity(ent).state
     if st.ucuyor then indirildi[ent] = nil return end
+    if DroneDusuyor[ent] then return end
     if indirildi[ent] or NetworkGetEntityOwner(ent) ~= PlayerId() then return end
     indirildi[ent] = true
     CreateThread(function()

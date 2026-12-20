@@ -55,10 +55,41 @@ end
 local NEDEN_MESAJ = {
     cikis = 'Bağlantı kapatıldı, drone iniyor',
     pil = 'Pil bitti, drone düşüyor',
-    menzil = 'Sinyal kesildi, drone iniyor',
+    menzil = 'Sinyal kesildi, drone düşüyor',
     pilot = 'Bağlantı koptu, drone iniyor',
     kontrol = "Drone'un kontrolü kaybedildi",
 }
+
+--- Baglanti koptu / pil bitti: drone yer cekimiyle duser, zemine carpinca kalir (sunucuya 'indi').
+local function serbestDusus(drone, netId)
+    DroneDusuyor[drone] = true
+    CreateThread(function()
+        local c = GetEntityCoords(drone)
+        local sh = StartShapeTestLosProbe(c.x, c.y, c.z + 0.5, c.x, c.y, c.z - 1000.0, 1 | 16, drone, 7)
+        local durum, carpti, nokta = 1, 0, nil
+        while durum == 1 do
+            Wait(0)
+            durum, carpti, nokta = GetShapeTestResult(sh)
+        end
+        local zemin = c.z
+        if carpti == 1 then
+            zemin = nokta.z
+            local suVar, suZ = GetWaterHeight(c.x, c.y, nokta.z)
+            if suVar and suZ > zemin then zemin = suZ end -- suya duserse su yuzeyinde kalsin
+        end
+        FreezeEntityPosition(drone, true)
+        local z, vz, bitti = c.z, 0.0, false
+        while not bitti and DoesEntityExist(drone) do
+            z, vz, bitti = Hesap.DususAdimi(z, vz, zemin, GetFrameTime())
+            SetEntityCoordsNoOffset(drone, c.x, c.y, z, false, false, false)
+            Wait(0)
+        end
+        DroneDusuyor[drone] = nil
+        if DoesEntityExist(drone) then
+            TriggerServerEvent('enddrone:indi', netId, { x = c.x, y = c.y, z = z, h = GetEntityHeading(drone) })
+        end
+    end)
+end
 
 local function ucusuBitir(neden)
     local u = ucus
@@ -78,7 +109,10 @@ local function ucusuBitir(neden)
     if u.prop and DoesEntityExist(u.prop) then DeleteEntity(u.prop) end
     if not IsPedDeadOrDying(ped, true) then StopAnimTask(ped, KUMANDA_ANIM.dict, KUMANDA_ANIM.clip, 2.0) end
     SendNUIMessage({ action = 'kapat' })
-    if DoesEntityExist(u.drone) then SetEntityVelocity(u.drone, 0.0, 0.0, 0.0) end
+    if DoesEntityExist(u.drone) then
+        SetEntityVelocity(u.drone, 0.0, 0.0, 0.0)
+        if neden == 'menzil' or neden == 'pil' then serbestDusus(u.drone, u.netId) end
+    end
     TriggerServerEvent('enddrone:durum', u.netId, u.pil, false, false)
     if neden and NEDEN_MESAJ[neden] then bildir(NEDEN_MESAJ[neden], neden == 'cikis' and 'inform' or 'error') end
 end
@@ -186,9 +220,10 @@ local function ucusDongusu()
         local dc = GetEntityCoords(u.drone)
         local mesafe = #(dc - GetEntityCoords(ped))
         local sinyal = Hesap.Sinyal(mesafe, t.menzil)
-        if sinyal < 0.3 and not u.karakter then
+        local parazit = Hesap.Parazit(sinyal)
+        if parazit > 0 and not u.karakter then
             SetTimecycleModifier('CAMERA_secuirity_FUZZ')
-            SetTimecycleModifierStrength(1.0 - sinyal / 0.3)
+            SetTimecycleModifierStrength(parazit)
             u.parazit = true
         elseif u.parazit then
             ClearTimecycleModifier()
