@@ -74,8 +74,8 @@ Config.BataryaEsya = 'drone_batarya'
 -- kumanda bilege dik takiliyordu; animasyonda eller sabit oldugu icin govdeye takmak iki elin arasina oturtur.
 Config.KumandaTutus = {
     kemik = 0,
-    ofset = vec3(0.0, 0.28, 0.10),     -- 28 cm onde, 10 cm yukarida
-    donus = vec3(30.0, 0.0, 0.0),      -- ust yuzu (ekran) yuze dogru 30 derece egik
+    ofset = vec3(0.0, 0.33, 0.36),     -- 33 cm onde, 36 cm yukarida (oyunda dronetutus ile bulundu)
+    donus = vec3(40.0, 0.0, 0.0),      -- ust yuzu (ekran) yuze dogru 40 derece egik
     anim = { dict = 'amb@code_human_in_bus_passenger_idles@female@tablet@base', clip = 'base' },
 }
 
